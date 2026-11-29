@@ -4,9 +4,12 @@ project(sdlTest LANGUAGES CXX C)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
+if(NOT TARGET multi)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../multi ${CMAKE_CURRENT_BINARY_DIR}/multi)
+endif()
+
 if(EMSCRIPTEN)
     # Generate an .html wrapper alongside .js and .wasm
-    add_subdirectory(../multi ${CMAKE_BINARY_DIR}/multi)
     add_executable(sdlTest 
         sdlTest.cpp
         rect.c
@@ -23,18 +26,17 @@ if(EMSCRIPTEN)
         "-sUSE_SDL=3"
         "-O2"
         # Optional: bundle assets into the virtual filesystem
-        "SHELL:--preload-file ${CMAKE_SOURCE_DIR}/fileData@fileData"
-        "SHELL:--shell-file ${CMAKE_SOURCE_DIR}/custom_shell.html"
+        "SHELL:--preload-file ${CMAKE_CURRENT_SOURCE_DIR}/fileData@fileData"
+        "SHELL:--shell-file ${CMAKE_CURRENT_SOURCE_DIR}/custom_shell.html"
     )
     # Gather all files in the assets folder
-    file(GLOB_RECURSE ASSET_FILES "${CMAKE_SOURCE_DIR}/fileData/*")
+    file(GLOB_RECURSE ASSET_FILES "${CMAKE_CURRENT_SOURCE_DIR}/fileData/*")
     # Force CMake to re-run the linker if any asset file changes
-    set_target_properties(sdlTest PROPERTIES LINK_DEPENDS "${ASSET_FILES};${CMAKE_SOURCE_DIR}/custom_shell.html")
+    set_target_properties(sdlTest PROPERTIES LINK_DEPENDS "${ASSET_FILES};${CMAKE_CURRENT_SOURCE_DIR}/custom_shell.html")
     target_include_directories(sdlTest PRIVATE ../multi)
 
 elseif(WIN32)
     # Native Windows libraries and settings
-    add_subdirectory(../multi ${CMAKE_BINARY_DIR}/multi)
     add_executable(sdlTest
         sdlTest.cpp
         rect.c

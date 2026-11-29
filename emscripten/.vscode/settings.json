@@ -1,3 +1,10 @@
 {
-    "cmake.sourceDirectory": "C:/nodejs/webasm/emscripten/sdlTest"
+    // ... your existing settings ...
+    "cmake.configureOnOpen": false,
+    "cmake.sourceDirectory": [
+        "${workspaceFolder}/sdlTest",
+        "${workspaceFolder}/engSdl"
+    ],
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.default.cppStandard": "c++20"
 }
