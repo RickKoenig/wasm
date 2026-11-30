@@ -47,6 +47,27 @@
             }       
         },
         {
+            "type": "cppvsdbg",
+            "request": "launch",
+            "name": "Debug carena",
+            "program": "${workspaceFolder}/carena/carena_d.exe",
+            "cwd": "${workspaceFolder}/carena",
+            "console": "integratedTerminal",
+            "presentation": {
+                "group": "30"
+            }       
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome against localhost, carena",
+            "url": "http://localhost:88/webasm/emscripten/carena/carena.html",
+            "webRoot": "${workspaceFolder}",
+            "presentation": {
+                "group": "30"
+            }       
+        },
+        {
             "type": "chrome",
             "request": "launch",
             "name": "Launch Chrome against localhost, simple, generate HTML, JS",
