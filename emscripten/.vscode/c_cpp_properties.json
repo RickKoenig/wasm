@@ -6,7 +6,8 @@
                 "${workspaceFolder}/**",
                 "C:/SDL3/include",
                 "${workspaceFolder}/multi",
-                "${workspaceFolder}/misclibq"
+                "${workspaceFolder}/misclibq",
+                "${workspaceFolder}/engq"
             ],
             "defines": [
                 "_DEBUG",

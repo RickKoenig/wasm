@@ -16,7 +16,8 @@
 #include "deg2rad.h"
 #include "rect.h"
 
-#include <misclibq.h>
+#include <m_eng.h>
+#include <l_misclibm.h>
 #include <multi.h>
 
 // sdl objects
@@ -119,7 +120,9 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
     printf("\na = %f, a2 = %f, a3 = %f, a4 = %f\n", testA, testA2, testA3, testA4);
     
     float testDummy = dummy(testA);
-    printf("\na = %f", testDummy);
+    printf("\ndummy, a = %f", testDummy);
+    float testDum = dum(testA);
+    printf("\ndum, a = %f", testDum);
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());

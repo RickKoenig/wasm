@@ -4,12 +4,16 @@ project(engqtest LANGUAGES CXX C)
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-if(NOT TARGET multi)
-    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../multi ${CMAKE_CURRENT_BINARY_DIR}/multi)
+if(NOT TARGET engq)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../engq ${CMAKE_CURRENT_BINARY_DIR}/engq)
 endif()
 
 if(NOT TARGET misclibq)
     add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../misclibq ${CMAKE_CURRENT_BINARY_DIR}/misclibq)
+endif()
+
+if(NOT TARGET multi)
+    add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../multi ${CMAKE_CURRENT_BINARY_DIR}/multi)
 endif()
 
 if(EMSCRIPTEN)
@@ -20,8 +24,9 @@ if(EMSCRIPTEN)
         fileSystemInit.cpp
         deg2rad.cpp
     )
-    target_link_libraries(${PROJECT_NAME} PRIVATE multi)
+    target_link_libraries(${PROJECT_NAME} PRIVATE engq)
     target_link_libraries(${PROJECT_NAME} PRIVATE misclibq)
+    target_link_libraries(${PROJECT_NAME} PRIVATE multi)
     set_target_properties(${PROJECT_NAME} PROPERTIES SUFFIX ".html")
     # Pass Emscripten-specific flags
     target_compile_options(${PROJECT_NAME} PRIVATE -O2)
@@ -38,8 +43,9 @@ if(EMSCRIPTEN)
     file(GLOB_RECURSE ASSET_FILES "${CMAKE_CURRENT_SOURCE_DIR}/fileData/*")
     # Force CMake to re-run the linker if any asset file changes
     set_target_properties(${PROJECT_NAME} PROPERTIES LINK_DEPENDS "${ASSET_FILES};${CMAKE_CURRENT_SOURCE_DIR}/custom_shell.html")
-    target_include_directories(${PROJECT_NAME} PRIVATE ../multi)
+    target_include_directories(${PROJECT_NAME} PRIVATE ../engq)
     target_include_directories(${PROJECT_NAME} PRIVATE ../misclibq)
+    target_include_directories(${PROJECT_NAME} PRIVATE ../multi)
 
 elseif(WIN32)
     # Native Windows libraries and settings
@@ -57,9 +63,11 @@ elseif(WIN32)
     
     target_compile_definitions(${PROJECT_NAME} PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
     target_include_directories(${PROJECT_NAME} PRIVATE C:/SDL3/include)
-    target_include_directories(${PROJECT_NAME} PRIVATE ../multi)
+    target_include_directories(${PROJECT_NAME} PRIVATE ../engq)
     target_include_directories(${PROJECT_NAME} PRIVATE ../misclibq)
+    target_include_directories(${PROJECT_NAME} PRIVATE ../multi)
     target_link_libraries(${PROJECT_NAME} PRIVATE C:/sdl3/lib/x86/sdl3.lib)
-    target_link_libraries(${PROJECT_NAME} PRIVATE multi)
+    target_link_libraries(${PROJECT_NAME} PRIVATE engq)
     target_link_libraries(${PROJECT_NAME} PRIVATE misclibq)
+    target_link_libraries(${PROJECT_NAME} PRIVATE multi)
 endif()
