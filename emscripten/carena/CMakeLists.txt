@@ -10,17 +10,17 @@ endif()
 
 if(EMSCRIPTEN)
     # Generate an .html wrapper alongside .js and .wasm
-    add_executable(carena 
+    add_executable(${PROJECT_NAME} 
         carena.cpp
         rect.c
         fileSystemInit.cpp
         deg2rad.cpp
     )
-    target_link_libraries(carena PRIVATE multi)
-    set_target_properties(carena PROPERTIES SUFFIX ".html")
+    target_link_libraries(${PROJECT_NAME} PRIVATE multi)
+    set_target_properties(${PROJECT_NAME} PROPERTIES SUFFIX ".html")
     # Pass Emscripten-specific flags
-    target_compile_options(carena PRIVATE -O2)
-    target_link_options(carena PRIVATE
+    target_compile_options(${PROJECT_NAME} PRIVATE -O2)
+    target_link_options(${PROJECT_NAME} PRIVATE
         "-lidbfs.js" "-sFORCE_FILESYSTEM=1"
         "-sALLOW_MEMORY_GROWTH=1"
         "-sUSE_SDL=3"
@@ -32,12 +32,12 @@ if(EMSCRIPTEN)
     # Gather all files in the assets folder
     file(GLOB_RECURSE ASSET_FILES "${CMAKE_CURRENT_SOURCE_DIR}/fileData/*")
     # Force CMake to re-run the linker if any asset file changes
-    set_target_properties(carena PROPERTIES LINK_DEPENDS "${ASSET_FILES};${CMAKE_CURRENT_SOURCE_DIR}/custom_shell.html")
-    target_include_directories(carena PRIVATE ../multi)
+    set_target_properties(${PROJECT_NAME} PROPERTIES LINK_DEPENDS "${ASSET_FILES};${CMAKE_CURRENT_SOURCE_DIR}/custom_shell.html")
+    target_include_directories(${PROJECT_NAME} PRIVATE ../multi)
 
 elseif(WIN32)
     # Native Windows libraries and settings
-    add_executable(carena
+    add_executable(${PROJECT_NAME}
         carena.cpp
         rect.c
         fileSystemInit.cpp
@@ -45,13 +45,13 @@ elseif(WIN32)
     )
     # Hide console window in Release mode only
     
-    set_target_properties(carena PROPERTIES
+    set_target_properties(${PROJECT_NAME} PROPERTIES
         WIN32_EXECUTABLE "$<CONFIG:Release>"
     )
     
-    target_compile_definitions(carena PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
-    target_include_directories(carena PRIVATE C:/SDL3/include)
-    target_include_directories(carena PRIVATE ../multi)
-    target_link_libraries(carena PRIVATE C:/sdl3/lib/x86/sdl3.lib)
-    target_link_libraries(carena PRIVATE multi)
+    target_compile_definitions(${PROJECT_NAME} PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
+    target_include_directories(${PROJECT_NAME} PRIVATE C:/SDL3/include)
+    target_include_directories(${PROJECT_NAME} PRIVATE ../multi)
+    target_link_libraries(${PROJECT_NAME} PRIVATE C:/sdl3/lib/x86/sdl3.lib)
+    target_link_libraries(${PROJECT_NAME} PRIVATE multi)
 endif()

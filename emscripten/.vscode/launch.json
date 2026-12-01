@@ -68,13 +68,55 @@
             }       
         },
         {
+            "type": "cppvsdbg",
+            "request": "launch",
+            "name": "Debug engine1test",
+            "program": "${workspaceFolder}/engine1test/engine1test_d.exe",
+            "cwd": "${workspaceFolder}/engine1test",
+            "console": "integratedTerminal",
+            "presentation": {
+                "group": "40"
+            }       
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome against localhost, engine1test",
+            "url": "http://localhost:88/webasm/emscripten/engine1test/engine1test.html",
+            "webRoot": "${workspaceFolder}",
+            "presentation": {
+                "group": "40"
+            }       
+        },
+        {
+            "type": "cppvsdbg",
+            "request": "launch",
+            "name": "Debug engqtest",
+            "program": "${workspaceFolder}/engqtest/engqtest_d.exe",
+            "cwd": "${workspaceFolder}/engqtest",
+            "console": "integratedTerminal",
+            "presentation": {
+                "group": "50"
+            }       
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome against localhost, engqtest",
+            "url": "http://localhost:88/webasm/emscripten/engqtest/engqtest.html",
+            "webRoot": "${workspaceFolder}",
+            "presentation": {
+                "group": "50"
+            }       
+        },
+        {
             "type": "chrome",
             "request": "launch",
             "name": "Launch Chrome against localhost, simple, generate HTML, JS",
             "url": "http://localhost:88/webasm/emscripten/simple/simple.html",
             "webRoot": "${workspaceFolder}",
             "presentation": {
-                    "group": "50"
+                    "group": "500"
             }       
         },
         {
@@ -84,7 +126,7 @@
             "url": "http://localhost:88/webasm/emscripten/scratch/scratch.html",
             "webRoot": "${workspaceFolder}",
             "presentation": {
-                "group": "50"
+                "group": "500"
             }       
         },
         {
@@ -94,17 +136,7 @@
             "url": "http://localhost:88/webasm/emscripten/dist2test/dist2test.html",
             "webRoot": "${workspaceFolder}",
             "presentation": {
-                "group": "50"
-            }       
-        },
-        {
-            "type": "chrome",
-            "request": "launch",
-            "name": "Launch Chrome against localhost, SDL back",
-            "url": "http://localhost:88/webasm/emscripten/sdlTest_back/sdlTest.html",
-            "webRoot": "${workspaceFolder}",
-            "presentation": {
-                "group": "50"
+                "group": "500"
             }       
         },
     ]

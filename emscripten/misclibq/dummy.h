@@ -1,0 +1,1 @@
+float dummy(float);

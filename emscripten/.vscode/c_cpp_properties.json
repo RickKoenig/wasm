@@ -5,7 +5,8 @@
             "includePath": [
                 "${workspaceFolder}/**",
                 "C:/SDL3/include",
-                "${workspaceFolder}/multi"
+                "${workspaceFolder}/multi",
+                "${workspaceFolder}/misclibq"
             ],
             "defines": [
                 "_DEBUG",

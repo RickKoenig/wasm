@@ -125,7 +125,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
     SDL_SetHint(SDL_HINT_MAIN_CALLBACK_RATE, "60");
     SDL_SetHint(SDL_HINT_RENDER_VSYNC, "1");
     fmtDetails = SDL_GetPixelFormatDetails(SDL_PIXELFORMAT_RGBA8888);
-    if (!SDL_CreateWindowAndRenderer("sdltest 2", winWidth, winHeight, 0, &window, &renderer)) {
+    if (!SDL_CreateWindowAndRenderer("sdltest", winWidth, winHeight, 0, &window, &renderer)) {
         SDL_Log("Window/Renderer creation failed: %s", SDL_GetError());
         SDL_Quit();
         return SDL_APP_FAILURE;
