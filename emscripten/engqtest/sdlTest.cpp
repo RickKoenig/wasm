@@ -164,6 +164,9 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     if (!updated_counter) {
         countFile(PATH_SAVE"counter.txt");
         updated_counter = true;
+        script s("fileData/config.txt");
+    	//logger("loadconfigfile '%s', input chars %d, num tokens %d, num chars %d\n","config.txt",s.inchars(),s.num(),s.numchars());
+    	printf("loadconfigfile '%s', input chars %d, num tokens %d, num chars %d\n","config.txt",s.inchars(),s.num(),s.numchars());
     }
 
     // lock surface and draw color gradient pixels
