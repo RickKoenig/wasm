@@ -157,7 +157,22 @@ void logger_enableindent()
 }
 
 void logger(const C8* fmt,...)
-{/*
+{
+	
+	va_list args;
+    va_start(args, fmt);
+
+    // Optional: Add custom behavior before printing
+    printf("[LOG] ");
+
+    // Forward the format string and va_list to vprintf
+    int result = vprintf(fmt, args);
+
+    va_end(args);
+    //return result;
+	
+	
+/*
 	//return;
 	va_list arglist;
 	va_start(arglist,fmt);

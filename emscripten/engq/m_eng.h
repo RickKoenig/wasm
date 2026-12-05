@@ -1,4 +1,5 @@
 #include "dum.h"
+#include <SDL3/SDL.h>
 
 // #define KEEP
 
@@ -49,32 +50,38 @@ using namespace std;
 #ifdef KEEP
 #include "m_asmmacros.h"
 #include "m_tm.h"
+#endif
 #include "m_sysdebvars.h"
+#ifdef KEEP
 #include "m_state.h"
 #include "m_utils.h"
 #include "m_mem.h"
 #endif
 #include "m_err.h"
-#if KEEP
+#ifdef KEEP
 #include "m_dir.h"
 #include "m_mt_rand.h"
+#endif
 #include "m_wh.h"
 // lossless decompression (inflate)
+#ifdef KEEP
 #include "n_deflatecpp.h"
+#endif
 //#ifdef INCLUDE_WINDOWS
 #include "m_win.h"
 //#endif
-#endif
 #include "m_file.h"
 #ifdef KEEP
 #include "m_refcount.h"
 #endif
 #include "m_script.h"
-#ifdef KEEP
 #include "m_debp.h"
+#ifdef KEEP
 #include "m_device.h"
 // math
+#endif
 #include "m_numath.h"
+#ifdef KEEP
 #include "m_matrix.h"
 #include "m_matrixn.h"
 #include "m_quat.h"
@@ -90,7 +97,9 @@ using namespace std;
 #include "m_bitmap16.h"
 #include "m_bitmap24.h"
 #include "m_bitmap32.h"
+#endif
 #include "m_txt32.h"
+#ifdef KEEP
 // read write 2d graphics
 #include "m_gfx.h" // m_gfx.cpp will include m_gfx_tga.h, m_gfx_pcx.h and m_gfx_jpg.h
 // 3d graphics
@@ -134,3 +143,5 @@ extern "C" {
 // lib theora
 #include "m_movie.h"
 #endif
+
+#include <fileSystemInit.h>

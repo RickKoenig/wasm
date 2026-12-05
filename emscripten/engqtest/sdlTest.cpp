@@ -7,11 +7,9 @@
 
 //#include <string>
 
-#define SDL_MAIN_USE_CALLBACKS
+//#define SDL_MAIN_USE_CALLBACKS
 #include <SDL3/SDL.h>
-#include <SDL3/SDL_main.h>
-
-#include "fileSystemInit.h"
+//#include <SDL3/SDL_main.h>
 
 #include "deg2rad.h"
 #include "rect.h"
@@ -34,8 +32,8 @@ const static int winHeight = 256;
 int frameCounter = 0;
 
 // file system
-bool fs_ready = false;
-bool updated_counter = false;
+//bool fs_ready = false;
+//bool updated_counter = false;
 
 void readFile(const char* fname) {
     FILE *file = fopen(fname, "rb");
@@ -99,7 +97,8 @@ void countFile(const char* fname) {
     }
 }
 
-SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
+//SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
+void main_init() {
     printf("sdlTest2 init\n");
     printf("SDL version compiled = %d.%d.%d\n", SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_MICRO_VERSION);
     printf("sizeof void* = %zu\n", sizeof (void *));
@@ -108,10 +107,17 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
 #else
     printf("DEBUG MODE\n");
 #endif
-    fileSystemInit();
     readFile("fileData/hello_world_file2.txt");
     readFile("fileData/hello_world_file.txt");
     readFile("fileData/subdir/subber.txt");
+
+    //if (!updated_counter) {
+        countFile(PATH_SAVE"counter.txt");
+        //updated_counter = true;
+        script s("fileData/config.txt");
+    	logger("loadconfigfile '%s', input chars %d, num tokens %d, num chars %d\n","config.txt",s.inchars(),s.num(),s.numchars());
+    	//printf("loadconfigfile '%s', input chars %d, num tokens %d, num chars %d\n","config.txt",s.inchars(),s.num(),s.numchars());
+    //}
 
     float testA = 10;
     float testA2 = timesTwo(testA);
@@ -126,7 +132,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
-        return SDL_APP_FAILURE;
+        return ;
     }
 
     SDL_SetHint(SDL_HINT_MAIN_CALLBACK_RATE, "60");
@@ -135,7 +141,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
     if (!SDL_CreateWindowAndRenderer("engqtest", winWidth, winHeight, 0, &window, &renderer)) {
         SDL_Log("Window/Renderer creation failed: %s", SDL_GetError());
         SDL_Quit();
-        return SDL_APP_FAILURE;
+        return ;
     }
 
     SDL_SetRenderVSync(renderer, 1);
@@ -149,25 +155,15 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
     );
 
     SDL_AppResult ar = SDL_APP_CONTINUE;
-    return ar;
+    return ;
 }
 
 // draw one frame
-SDL_AppResult SDL_AppIterate(void *appstate) {
+bool main_proc() {
     // clear surface
     //SDL_SetRenderDrawColor(renderer, 255, 255, 0, 255);
     //SDL_RenderClear(renderer);
 
-    if (!fileSystemReady()) {
-        return SDL_APP_CONTINUE;
-    }
-    if (!updated_counter) {
-        countFile(PATH_SAVE"counter.txt");
-        updated_counter = true;
-        script s("fileData/config.txt");
-    	//logger("loadconfigfile '%s', input chars %d, num tokens %d, num chars %d\n","config.txt",s.inchars(),s.num(),s.numchars());
-    	printf("loadconfigfile '%s', input chars %d, num tokens %d, num chars %d\n","config.txt",s.inchars(),s.num(),s.numchars());
-    }
 
     // lock surface and draw color gradient pixels
     Uint32* pixels = NULL;
@@ -194,6 +190,7 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
 
         SDL_UnlockTexture(texture);
         SDL_RenderTexture(renderer, texture, NULL, NULL);
+        //return true;
     }  
 
     SDL_FRect rect = {
@@ -222,28 +219,14 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     }
     //if (frameCounter < 30) {
     if (!(frameCounter % 600)) {
-        printf("count = %d, fs_ready = %d\n", frameCounter , fs_ready);
+        printf("count = %d\n", frameCounter);
     }
     ++frameCounter;
     SDL_AppResult ar = SDL_APP_CONTINUE;
     return ar;
 }
 
-SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
-    if (event->type == SDL_EVENT_QUIT) {
-        return SDL_APP_SUCCESS;
-    } else if (event->type == SDL_EVENT_KEY_DOWN) {
-        if (event->key.key == SDLK_ESCAPE) {
-            return SDL_APP_SUCCESS;
-        }
-        if (event->key.key == 'q') { // quit
-            return SDL_APP_SUCCESS;
-        }
-    }
-    return SDL_APP_CONTINUE;
-}
-
-void SDL_AppQuit(void *appstate, SDL_AppResult result) {
+void main_exit() {
     printf("\nGood Bye !!\n");
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);

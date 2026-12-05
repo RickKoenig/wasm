@@ -21,7 +21,6 @@ if(EMSCRIPTEN)
     add_executable(${PROJECT_NAME} 
         sdlTest.cpp
         rect.c
-        fileSystemInit.cpp
         deg2rad.cpp
     )
     target_link_libraries(${PROJECT_NAME} PRIVATE engq)
@@ -52,7 +51,6 @@ elseif(WIN32)
     add_executable(${PROJECT_NAME}
         sdlTest.cpp
         rect.c
-        fileSystemInit.cpp
         deg2rad.cpp
     )
     # Hide console window in Release mode only
