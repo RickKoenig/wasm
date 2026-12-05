@@ -31,7 +31,7 @@ add_library(${PROJECT_NAME} STATIC
     #m_bitmap32.cpp
     #m_bitmap8.cpp
     #m_chunk.cpp
-    #m_debp.cpp
+    m_debp.cpp
     #m_device.cpp
     #m_dir.cpp
     m_err.cpp
@@ -73,5 +73,6 @@ add_library(${PROJECT_NAME} STATIC
     fileSystemInit.cpp
 )
 
+target_compile_definitions(${PROJECT_NAME} PRIVATE _CRT_SECURE_NO_WARNINGS)
 target_include_directories(${PROJECT_NAME} PRIVATE .)
 target_include_directories(${PROJECT_NAME} PRIVATE C:/SDL3/include)

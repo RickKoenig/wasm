@@ -54,9 +54,9 @@ using namespace std;
 #include "m_sysdebvars.h"
 #ifdef KEEP
 #include "m_state.h"
+#endif
 #include "m_utils.h"
 #include "m_mem.h"
-#endif
 #include "m_err.h"
 #ifdef KEEP
 #include "m_dir.h"
@@ -71,9 +71,7 @@ using namespace std;
 #include "m_win.h"
 //#endif
 #include "m_file.h"
-#ifdef KEEP
 #include "m_refcount.h"
-#endif
 #include "m_script.h"
 #include "m_debp.h"
 #ifdef KEEP
@@ -81,37 +79,45 @@ using namespace std;
 // math
 #endif
 #include "m_numath.h"
-#ifdef KEEP
 #include "m_matrix.h"
+#ifdef KEEP
 #include "m_matrixn.h"
 #include "m_quat.h"
 #include "m_floatconv.h"
 // input
+#endif
 #include "m_keyboard.h"
+#ifdef KEEP
 #ifdef INCLUDE_WINDOWS
 #include "m_input.h"
 #endif
 // 2d graphics
+#endif
 #include "m_stdcolors.h"
+#ifdef KEEP
 #include "m_bitmap8.h"
 #include "m_bitmap16.h"
 #include "m_bitmap24.h"
-#include "m_bitmap32.h"
 #endif
+#include "m_bitmap32.h"
 #include "m_txt32.h"
 #ifdef KEEP
 // read write 2d graphics
 #include "m_gfx.h" // m_gfx.cpp will include m_gfx_tga.h, m_gfx_pcx.h and m_gfx_jpg.h
 // 3d graphics
 //#ifdef D2_3D // help out 'intellisense', 'tree2' undefined otherwise
+#endif
 #include "d_floattri.h"
 #include "d2_texman.h"
 #include "d2_model.h"
 #include "d2_tree.h"
+#ifdef KEEP
 #include "d2_keyf.h"
+#endif
 #include "d2_viewport.h"
 #include "d2_vid3d.h"	// device independent 3d support (software/hardware)
 						// d2_vid3d.cpp will include d2_software.h and d2_dx9.h
+#ifdef KEEP
 #include "d2_light.h"
 #include "d2_bwo.h"
 #include "d2_bws.h"
@@ -122,7 +128,9 @@ using namespace std;
 
 //#endif
 // video hardware
+#endif
 #include "m_vid.h" // m_vid.cpp will include m_vid_gdi.h m_vid_ddraw.h and m_vid_dx9.h
+#ifdef KEEP
 // audio
 #include "m_sagger.h"
 #include "m_midi.h"

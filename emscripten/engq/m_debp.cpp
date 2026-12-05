@@ -32,7 +32,7 @@ static S32 atox(const C8* s)
 {
 	C8 c;
 	S32 ret=0;
-	while(c=*s++) {
+	while((c=*s++) != '\0') {
 		if (c>='0' && c<='9') {
 			ret<<=4;
 			ret+=c-'0';

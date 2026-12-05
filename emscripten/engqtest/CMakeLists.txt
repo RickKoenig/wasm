@@ -59,6 +59,7 @@ elseif(WIN32)
         WIN32_EXECUTABLE "$<CONFIG:Release>"
     )
     
+    target_compile_definitions(${PROJECT_NAME} PRIVATE _CRT_SECURE_NO_WARNINGS)
     target_compile_definitions(${PROJECT_NAME} PRIVATE WIN32_LEAN_AND_MEAN NOMINMAX)
     target_include_directories(${PROJECT_NAME} PRIVATE C:/SDL3/include)
     target_include_directories(${PROJECT_NAME} PRIVATE ../engq)
