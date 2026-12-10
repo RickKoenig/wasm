@@ -66,7 +66,7 @@ struct pointf3 F32stdcolors[CI_NUM]={
 	{255.0f/256.0f,255.0f/256.0f,255.0f/256.0f,{1}},
 };
 
-C8* stdcolornames[CI_NUM]={
+const C8* stdcolornames[CI_NUM]={
 	"black",
 	"blue",
 	"green",

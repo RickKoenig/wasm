@@ -1,10 +1,10 @@
 #define D2_3D
 #include <m_eng.h>
-#include <d3d9.h>
+//#include <d3d9.h>
 #include <m_perf.h>
 
 #include "d2_software.h" // used for gdi and directdraw
-#include "d2_dx9.h" // used for windowed and fullscreen d3d
+//#include "d2_dx9.h" // used for windowed and fullscreen d3d
 #include "d2_font.h"
 
 vi3d video3dinfo;
@@ -38,6 +38,7 @@ static video3dapi video3dapis[VIDEO_NSUPPORTED_DEVICES]={
 	{software_beginscene,software_setviewport,false,software_endscene,
 	software_init,software_uninit,software_createmodel,software_createtexture,
 	software_rendertargetmainfunc,software_rendertargetshadowmapfunc},
+#ifdef KEEP
 // direct3d windowed
 	{dx9_beginscene,dx9_setviewport,D3DDOHALFPIX,dx9_endscene,
 	dx9_init,dx9_uninit,dx9_createmodel,dx9_createtexture,
@@ -46,6 +47,7 @@ static video3dapi video3dapis[VIDEO_NSUPPORTED_DEVICES]={
 	{dx9_beginscene,dx9_setviewport,D3DDOHALFPIX,dx9_endscene,
 	dx9_init,dx9_uninit,dx9_createmodel,dx9_createtexture,
 	dx9_rendertargetmainfunc,dx9_rendertargetshadowmapfunc},
+#endif
 #endif
 };
 
@@ -81,7 +83,9 @@ void d2_3d_uninit()
 	if (videoinfo.video_maindriver>=0) {
 		video3dapis[videoinfo.video_maindriver].video_uninitfunc();
 	}
+#ifdef KEEP
 	fntlist.clear();
+#endif
 #if 0
 	if (video3dinfo.sysfont)
 		bitmap32free(video3dinfo.sysfont);

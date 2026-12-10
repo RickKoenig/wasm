@@ -1,14 +1,16 @@
 #define INCLUDE_WINDOWS
 #include <m_eng.h>
 #include "m_perf.h"
-
+#ifdef KEEP
+#ifdef KEEP
 #include "m_vid_gdi.h"
 #include "m_vid_ddraw.h"
 //#include <d3dx9.h>
 #include <d3d9.h>
 #include "m_vid_dx9.h"
+#endif
 
-static C8* supported_devices[VIDEO_NSUPPORTED_DEVICES]={
+static const C8* supported_devices[VIDEO_NSUPPORTED_DEVICES]={
 	"gdi",
 	"ddraw fullscn",
 	"d3d windowed",
@@ -23,8 +25,9 @@ bitmap32 dummy32={
 	{{0,0},{0,0}},
 	0,
 };
-
+#endif
 vi videoinfo;
+#ifdef KEEP
 
 // internal
 struct videoapi {
@@ -329,4 +332,16 @@ void video_unlock()
 		videoapis[videoinfo.video_maindriver].video_unlockfunc();
 	perf_end(VIDUNLOCK);
 }
+#else
+void video_lock()
+{
+
+}
+
+void video_unlock()
+{
+	
+}
+
+#endif
 

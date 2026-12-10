@@ -420,6 +420,7 @@ void modelb::copycverts(const vector<pointf3>& v)
 
 void modelb::copyverts2(const vector<pointf3>& v)
 {
+#ifdef KEEP
 	verts2=v;
 	U32 i,n=verts2.size();
 	for (i=0;i<n;++i) {
@@ -427,6 +428,7 @@ void modelb::copyverts2(const vector<pointf3>& v)
 		verts2[i].y;
 		verts2[i].z;
 	}
+#endif
 }
 
 void modelb::copynorms(const vector<pointf3>& v)

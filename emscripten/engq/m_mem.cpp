@@ -51,7 +51,7 @@ void checkheaps(); // check internal mem heaps
 static S32 memid;
 static S32 memverbose=0;
 static S32* dummy;
-
+#ifdef KEEP
 static CRITICAL_SECTION cs;
 
 static void memlock()
@@ -65,7 +65,15 @@ static void memunlock()
 	if (dummy)
 		LeaveCriticalSection(&cs);
 }
+#else
+static void memlock()
+{
+}
 
+static void memunlock()
+{
+}
+#endif
 void setmemverboselevel(U32 level) // 0 or 1, default 0
 {
 	memverbose=level;
@@ -598,14 +606,18 @@ void meminit()
 //	meminited=1;
 	memname("default");
 	dummy=new S32;
+#ifdef KEEP
 	InitializeCriticalSection(&cs);
+#endif
 }
 
 void memexit()
 {
 	delete dummy;
 	dummy = 0;
+#ifdef KEEP
 	DeleteCriticalSection(&cs);
+#endif
 	memname("exited");
 //	meminited=0;
 	memstats();

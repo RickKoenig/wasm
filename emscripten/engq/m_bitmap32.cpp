@@ -1,5 +1,7 @@
 #include <m_eng.h>
 
+#define register
+
 struct bitmap32 *bitmap32alloc(S32 x,S32 y,C32 v)
 {
 	struct bitmap32 *p;
@@ -1009,6 +1011,7 @@ void con32_printf(const struct con32 *con,const C8* fmt,...)
 
 void con32_printfnow(const struct con32 *con,const C8* fmt,...)
 {
+#ifdef KEEP
 	static C8 str[1024];//,*strptr=str;
 	va_list arglist;
 	va_start(arglist,fmt);
@@ -1022,6 +1025,7 @@ void con32_printfnow(const struct con32 *con,const C8* fmt,...)
 	video_unlock();
 	checkmessages();
 	video_paintwindow(0);
+#endif
 }
 
 void con32_free(struct con32* cn)

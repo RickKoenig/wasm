@@ -18,6 +18,8 @@
 #include <l_misclibm.h>
 #include <multi.h>
 
+#include "sdlTest.h"
+
 // sdl objects
 SDL_Window* window = NULL;
 SDL_Renderer* renderer = NULL;
@@ -98,7 +100,7 @@ void countFile(const char* fname) {
 }
 
 //SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
-void main_init() {
+void scr_init() {
     printf("sdlTest2 init\n");
     printf("SDL version compiled = %d.%d.%d\n", SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_MICRO_VERSION);
     printf("sizeof void* = %zu\n", sizeof (void *));
@@ -127,7 +129,7 @@ void main_init() {
     
     float testDummy = dummy(testA);
     printf("\ndummy, a = %f", testDummy);
-    float testDum = dum(testA);
+    float testDum = dumdum(testA);
     printf("\ndum, a = %f", testDum);
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
@@ -159,7 +161,7 @@ void main_init() {
 }
 
 // draw one frame
-bool main_proc() {
+bool scr_proc() {
     // clear surface
     //SDL_SetRenderDrawColor(renderer, 255, 255, 0, 255);
     //SDL_RenderClear(renderer);
@@ -226,7 +228,7 @@ bool main_proc() {
     return ar;
 }
 
-void main_exit() {
+void scr_exit() {
     printf("\nGood Bye !!\n");
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);

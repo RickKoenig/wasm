@@ -52,6 +52,9 @@ elseif(WIN32)
         sdlTest.cpp
         rect.c
         deg2rad.cpp
+        u_states.cpp
+        u_s_scratch.cpp
+        u_sysdebvars.cpp
     )
     # Hide console window in Release mode only
     

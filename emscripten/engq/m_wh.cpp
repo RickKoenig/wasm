@@ -2,6 +2,8 @@
 #include <stdio.h>
 #include <math.h>
 
+#include "../engqtest/sdlTest.h"
+
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
@@ -47,6 +49,18 @@ SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 void SDL_AppQuit(void *appstate, SDL_AppResult result) {
 	logger("main exit\n");
 	main_exit();
+}
+
+void main_init() {
+	scr_init();
+}
+
+bool main_proc() {
+	return scr_proc();
+}
+
+void main_exit() {
+	scr_exit();
 }
 
 

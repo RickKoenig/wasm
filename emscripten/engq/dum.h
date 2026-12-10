@@ -1,1 +1,1 @@
-float dum(float);
+float dumdum(float);

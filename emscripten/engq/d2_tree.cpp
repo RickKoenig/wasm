@@ -1,8 +1,10 @@
 #define D2_3D
 #include <m_eng.h>
 #include <m_perf.h>
+#ifdef KEEP
 #define LOADBWO
 #define LOADBWS
+#endif
 
 ti treeinfo;
 
@@ -191,8 +193,10 @@ void tree2::copyanim(const tree2* rhs)
 
 tree2* tree2::newdup()
 {
+#ifdef KEEP
 	if (!this)
 		return 0;
+#endif
 	tree2* r=new tree2("");
 	r->name=name;
 	r->flags=flags;
@@ -244,8 +248,10 @@ tree2* tree2::newdup()
 
 void tree2::linkchild(tree2* child)
 {
+#ifdef KEEP
 	if (!this)
 		errorexit("child '%s' parent is null\n",child->name.c_str());
+#endif
 	if (child->parent)
 		errorexit("child '%s' already has a parent, '%s'\n",child->name.c_str(),child->parent->name.c_str());
 	children.push_back(child);

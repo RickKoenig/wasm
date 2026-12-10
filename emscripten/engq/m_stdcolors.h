@@ -25,7 +25,7 @@ extern C32 C32stdcolors[CI_NUM];
 #define C32YELLOW C32(255,255,85)
 #define C32WHITE C32(255,255,255)
 
-extern C8* stdcolornames[CI_NUM];
+extern const C8* stdcolornames[CI_NUM];
 S32 findstdcoloridx(const C8* name);
 
 struct bitmap32* convert8to32(struct bitmap8* b8,C32* dacs);
