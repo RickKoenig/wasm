@@ -58,7 +58,7 @@ struct bitmap32* gfxread32(const C8* fname)
 		d32=bitmap32alloc(8,8,C32LIGHTMAGENTA);
 	return d32;
 #else
-	return nullptr;
+	return bitmap32alloc(8,8,C32LIGHTMAGENTA);
 #endif
 }
 #ifdef KEEP

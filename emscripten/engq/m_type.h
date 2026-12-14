@@ -16,7 +16,8 @@ typedef long long S64;
 struct C32 {
 	union {
 		struct {
-			U8 b,g,r,a;
+			U8 a, b, g, r; // SDL format
+			// U8 b, g, r, a; // old format
 		};
 		U32 c32;
 	};
@@ -26,4 +27,3 @@ struct C32 {
 	bool operator==(C32 rhs){return c32==rhs.c32;}
 	bool operator!=(C32 rhs){return c32!=rhs.c32;}
 };
-

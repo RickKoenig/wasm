@@ -10,7 +10,8 @@ void errorexit(const C8* fmt,...)
 	va_end(arglist);
 	logger("ERROR: '%s'\nadded from ERROR: MEMCLEAN\n",errorstr);
 	//MessageBox((HWND)wininfo.MainWindow,errorstr,"There has been an error...",MB_ICONERROR|MB_OK);
-	exit(1);
+	wininfo.closerequested = true;
+	
 }
 
 void error(const C8* fmt,...)

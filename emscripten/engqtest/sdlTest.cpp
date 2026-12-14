@@ -18,19 +18,11 @@
 #include <l_misclibm.h>
 #include <multi.h>
 
-#include "sdlTest.h"
-
-// sdl objects
-SDL_Window* window = NULL;
-SDL_Renderer* renderer = NULL;
-const SDL_PixelFormatDetails* fmtDetails = NULL;
-SDL_Texture* texture = NULL;
+//#include "sdlTest.h"
 
 // user object state
 static int deg;
 static int scan;
-const static int winWidth = 256;
-const static int winHeight = 256;
 int frameCounter = 0;
 
 // file system
@@ -102,8 +94,6 @@ void countFile(const char* fname) {
 //SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
 void scr_init() {
     printf("sdlTest2 init\n");
-    printf("SDL version compiled = %d.%d.%d\n", SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_MICRO_VERSION);
-    printf("sizeof void* = %zu\n", sizeof (void *));
 #ifdef NDEBUG
     printf("RELEASE MODE\n");
 #else
@@ -130,8 +120,8 @@ void scr_init() {
     float testDummy = dummy(testA);
     printf("\ndummy, a = %f", testDummy);
     float testDum = dumdum(testA);
-    printf("\ndum, a = %f", testDum);
-
+    printf("\ndum, a = %f\n", testDum);
+#if 0
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
         return ;
@@ -155,7 +145,7 @@ void scr_init() {
         winWidth,
         winHeight
     );
-
+#endif
     SDL_AppResult ar = SDL_APP_CONTINUE;
     return ;
 }
@@ -230,7 +220,4 @@ bool scr_proc() {
 
 void scr_exit() {
     printf("\nGood Bye !!\n");
-    SDL_DestroyRenderer(renderer);
-    SDL_DestroyWindow(window);
-    SDL_Quit();
 }

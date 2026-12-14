@@ -27,6 +27,11 @@ bitmap32 dummy32={
 };
 #endif
 vi videoinfo;
+bitmap32 dummy32={
+	{0,0},
+	{{0,0},{0,0}},
+	0,
+};
 #ifdef KEEP
 
 // internal
@@ -333,15 +338,52 @@ void video_unlock()
 	perf_end(VIDUNLOCK);
 }
 #else
+
+
 void video_lock()
 {
 
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+
+	C32* pixels = NULL;
+    int pitch = 0;
+    if (SDL_LockTexture(texture, NULL, (void**)&pixels, &pitch)) {
+		if (pitch != 4 * winWidth) {
+			logger("bad pitch\n");
+			wininfo.closerequested = true;
+		}
+		bitmap32 lock32 = {
+			{winWidth, winHeight},
+			{{0, 0}, {winWidth, winHeight}},
+			pixels
+		};
+		*B32=lock32;
+	}
+
+/*
+	bitmap32 lock32 = {
+		{winWidth, winHeight}
+
+	}
+	//logger("video lock\n");
+	{0,0},
+	{{0,0},{0,0}},
+	0,
+	B32->size.x = 5;
+	//logger("video lock\n");
+	*B32=*lock32;
+*/
 }
 
 void video_unlock()
 {
-	
+	//logger("video UN lock\n");
+    SDL_UnlockTexture(texture);
+   	SDL_RenderTexture(renderer, texture, NULL, NULL);
+    SDL_RenderPresent(renderer);
+	*B32=dummy32;
+
 }
 
 #endif
-

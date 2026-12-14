@@ -10,6 +10,15 @@ bool main_proc();
 void main_exit();
 
 
+extern const int winWidth;
+extern const int winHeight;
+extern SDL_Window* window;
+extern SDL_Renderer* renderer;
+extern const SDL_PixelFormatDetails* fmtDetails;
+extern SDL_Texture* texture;
+
+
+
 //const float defaultfps = 30.0f;
 
 /*struct avgstruct {

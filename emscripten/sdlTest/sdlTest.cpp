@@ -202,11 +202,11 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     SDL_RenderPresent(renderer);
 
     // update objects state
-    deg += 6; // 6 * 60 = 360, try for 60 FPS, one revolution per second
+    //deg += 6; // 6 * 60 = 360, try for 60 FPS, one revolution per second
     if (deg >= 360) {
         deg -= 360;
     }
-    scan += 4;
+    //scan += 4;
     if (scan >= winWidth) {
         scan -= winWidth;
     }

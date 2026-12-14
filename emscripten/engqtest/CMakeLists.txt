@@ -16,13 +16,17 @@ if(NOT TARGET multi)
     add_subdirectory(${CMAKE_CURRENT_SOURCE_DIR}/../multi ${CMAKE_CURRENT_BINARY_DIR}/multi)
 endif()
 
+add_executable(${PROJECT_NAME}
+    sdlTest.cpp
+    rect.c
+    deg2rad.cpp
+    u_states.cpp
+    u_s_scratch.cpp
+    u_sysdebvars.cpp
+)
+
 if(EMSCRIPTEN)
     # Generate an .html wrapper alongside .js and .wasm
-    add_executable(${PROJECT_NAME} 
-        sdlTest.cpp
-        rect.c
-        deg2rad.cpp
-    )
     target_link_libraries(${PROJECT_NAME} PRIVATE engq)
     target_link_libraries(${PROJECT_NAME} PRIVATE misclibq)
     target_link_libraries(${PROJECT_NAME} PRIVATE multi)
@@ -48,14 +52,6 @@ if(EMSCRIPTEN)
 
 elseif(WIN32)
     # Native Windows libraries and settings
-    add_executable(${PROJECT_NAME}
-        sdlTest.cpp
-        rect.c
-        deg2rad.cpp
-        u_states.cpp
-        u_s_scratch.cpp
-        u_sysdebvars.cpp
-    )
     # Hide console window in Release mode only
     
     set_target_properties(${PROJECT_NAME} PROPERTIES

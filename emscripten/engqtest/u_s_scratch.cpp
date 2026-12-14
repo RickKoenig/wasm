@@ -82,7 +82,7 @@
 //#define STRTOKTEST
 //#define LEIATEST1 // task cooldown
 //#define LEIATEST2 // median class
-#define LEIATEST3 // Strobogrammatic number
+//#define LEIATEST3 // Strobogrammatic number
 //#define ZIGZAG
 //#define REVERSELINKLIST
 //#define CYCLICCOPY
@@ -3522,6 +3522,7 @@ bitmap32* threatbm;
 
 void scratchinit()
 {
+	logger("scratchinit\n");
 //#define TESTVEC
 #ifdef TESTVEC
 	logger("hi in scratch\n");
@@ -3683,9 +3684,7 @@ void scratchinit()
 #ifdef GROVERTEST
 	grovertest();
 #endif
-#ifdef KEEP
 	threatbm = gfxread32("dhs_threat1.jpg");
-#endif
 #ifdef DEBUGTEST
 	vector<int> someints;
 	int someints2[] = {2,3,5,7,11};
@@ -3718,6 +3717,11 @@ void scratchinit()
 
 void scratchproc()
 {
+	static int count;
+	if (count % 60 == 0) {
+		logger("scratchproc %d\n", count++);
+	}
+	++count;
 //	changestate(NOSTATE);
 #ifdef KEEP
 	if (KEY==K_ESCAPE) {
@@ -3739,20 +3743,24 @@ void scratchproc()
 
 void scratchdraw2d()
 {
-#if 1
+	//logger("scratchdraw2d\n");
 	C32 col;
 //	video_lock();
 	clipclear32(B32,C32(0,0,255));
-	clipblit32(threatbm,B32,0,0,20,20,threatbm->size.x,threatbm->size.y);
+	//clipblit32(threatbm,B32,0,0,20,20,threatbm->size.x,threatbm->size.y);
 	clipcircle32(B32,100,100,5,C32RED);
 	clipcircle32(B32,120,100,5,C32GREEN);
 	clipcircle32(B32,140,100,5,C32BLUE);
+	MX = 600;
+	MY = 450;
 	cliprect32 (B32,MX   ,MY   ,16,10,C32WHITE);
 	clipcircle32(B32,300,100,25,C32BLACK);
 	clipcircle32(B32,400,300,50,C32WHITE);
 	clipline32(B32,0,0,639,479,C32WHITE);
 	clipline32(B32,0,479,639,0,C32WHITE);
+#ifdef KEEP
 	outtextxyf32(B32,WX/2,WY-16,C32LIGHTRED,"H I   T H E R E %d !!!",3+4);
+#endif
 	cliprecto32(B32,MX+40,MY   ,16,10,C32WHITE);
 	cliprecto32(B32,MX+40,MY+40,16,10,C32WHITE);
 	cliprecto32(B32,MX+40,MY-40,16,10,C32WHITE);
@@ -3761,7 +3769,10 @@ void scratchdraw2d()
 	cliprecto32(B32,MX-40,MY   ,16,10,C32WHITE);
 	cliprecto32(B32,MX-40,MY+40,16,10,C32WHITE);
 	cliprecto32(B32,MX-40,MY-40,16,10,C32WHITE);
+#ifdef KEEP
 	col=clipgetpixel32(B32,MX,MY);
+#endif
+	col = C32YELLOW;
 	clipputpixel32(B32,20,20,col);
 	clipputpixel32(B32,20,21,col);
 	clipputpixel32(B32,20,22,col);
@@ -3771,12 +3782,13 @@ void scratchdraw2d()
 	clipputpixel32(B32,22,21,col);
 	clipputpixel32(B32,22,22,col);
 //	video_unlock();
-#endif
+//#endif
 //	rl->draw();
 }
 
 void scratchexit()
 {
+	logger("scratchexit\n");
 	bitmap32free(threatbm);
 #ifdef KEEP
 	popdir();

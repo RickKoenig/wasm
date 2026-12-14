@@ -32,6 +32,7 @@ if(EMSCRIPTEN)
     # Gather all files in the assets folder
     file(GLOB_RECURSE ASSET_FILES "${CMAKE_CURRENT_SOURCE_DIR}/fileData/*")
     # Force CMake to re-run the linker if any asset file changes
+#    set_target_properties(${PROJECT_NAME} PROPERTIES LINK_DEPENDS "${ASSET_FILES}")
     set_target_properties(${PROJECT_NAME} PROPERTIES LINK_DEPENDS "${ASSET_FILES};${CMAKE_CURRENT_SOURCE_DIR}/custom_shell.html")
     target_include_directories(${PROJECT_NAME} PRIVATE ../multi)
 

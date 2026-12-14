@@ -11,9 +11,16 @@
 
 static bool filesAreReady = false;
 
+// sdl objects
+const int winWidth = 800;
+const int winHeight = 600;
+SDL_Window* window = NULL;
+SDL_Renderer* renderer = NULL;
+const SDL_PixelFormatDetails* fmtDetails = NULL;
+SDL_Texture* texture = NULL;
+
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
-	printf("hi\n");
-	logger("main init\n");
+	logger("SDL_AppInit\n");
     fileSystemInit();
     return SDL_APP_CONTINUE;
 }
@@ -21,46 +28,104 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
 // draw one frame
 SDL_AppResult SDL_AppIterate(void *appstate) {
 	//logger("main proc\n");
-    if (fileSystemReady()) {
-		if (!filesAreReady) {
-			main_init();
-			filesAreReady = true;
-		}
-    }
-	main_proc();
-    return SDL_APP_CONTINUE;
+    if (!fileSystemReady()) {
+		return SDL_APP_CONTINUE;
+	}
+	if (!filesAreReady) {
+		logger("filesystem ready !!\n");
+		main_init();
+		filesAreReady = true;
+	}
+	bool result = main_proc();
+    return result ? SDL_APP_CONTINUE : SDL_APP_SUCCESS;
 }
 
 SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
-	logger("main event\n");
+	//logger("main event\n");
     if (event->type == SDL_EVENT_QUIT) {
-        return SDL_APP_SUCCESS;
+		wininfo.closerequested=1;
+        //return SDL_APP_SUCCESS;
     } else if (event->type == SDL_EVENT_KEY_DOWN) {
         if (event->key.key == SDLK_ESCAPE) {
-            return SDL_APP_SUCCESS;
+			wininfo.closerequested=1;
+            //return SDL_APP_SUCCESS;
         }
         if (event->key.key == 'q') { // quit
-            return SDL_APP_SUCCESS;
+			wininfo.closerequested=1;
+            //return SDL_APP_SUCCESS;
         }
     }
     return SDL_APP_CONTINUE;
 }
 
 void SDL_AppQuit(void *appstate, SDL_AppResult result) {
-	logger("main exit\n");
+	logger("SDL_AppQuit\n");
 	main_exit();
 }
 
-void main_init() {
-	scr_init();
+// top level [init proc exit], starts after fileSystemReady fires
+void main_init() 
+{
+    printf("SDL version compiled = %d.%d.%d\n", SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_MICRO_VERSION);
+    printf("sizeof void* = %zu\n", sizeof (void *));
+
+
+    if (!SDL_Init(SDL_INIT_VIDEO)) {
+        SDL_Log("SDL_Init failed: %s", SDL_GetError());
+        return ;
+    }
+
+    SDL_SetHint(SDL_HINT_MAIN_CALLBACK_RATE, "60");
+    SDL_SetHint(SDL_HINT_RENDER_VSYNC, "1");
+    fmtDetails = SDL_GetPixelFormatDetails(SDL_PIXELFORMAT_RGBA8888);
+    if (!SDL_CreateWindowAndRenderer("engqtest", winWidth, winHeight, 0, &window, &renderer)) {
+        SDL_Log("Window/Renderer creation failed: %s", SDL_GetError());
+        SDL_Quit();
+        return;
+    }
+
+    SDL_SetRenderVSync(renderer, 1);
+
+    texture = SDL_CreateTexture(
+        renderer,
+        SDL_PIXELFORMAT_RGBA8888,
+        SDL_TEXTUREACCESS_STREAMING,
+        winWidth,
+        winHeight
+    );
+
+
+	maininit();
+	//scr_init();
 }
 
-bool main_proc() {
-	return scr_proc();
+bool main_proc() 
+{
+	bool result = mainproc();
+
+
+	if (mainhasdraw2d()) {
+		video_lock();
+		if (B32->data)
+			maindraw2d();
+		//video_unlock();
+	}
+	video_unlock();
+
+
+	//scr_proc();
+	return result;
 }
 
 void main_exit() {
-	scr_exit();
+	mainexit();
+	//scr_exit();
+
+    SDL_DestroyRenderer(renderer);
+    SDL_DestroyWindow(window);
+    SDL_Quit();
+
+
 }
 
 
@@ -533,6 +598,7 @@ U32 mainproc()
 
 void mainexit()
 {
+	mainproc();
 }
 #endif
 
