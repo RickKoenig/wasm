@@ -205,12 +205,19 @@ void loggervs(const C8* fmt,va_list arglist)
 // alternate fopen uses same old fclose
 FILE* fopen2(const C8* name,const C8* mode)
 {
-	return fopen(name, mode);
+	//return fopen(name, mode);
 	FILE* ret = NULL;
-	/*
-	C8 curdir[MAX_PATH];
-	ret=fopen(name,mode);
+	C8 fullName[256];
+	strcpy(fullName, "fileData/");
+	strcat(fullName, name);
+	
+	C8 curdir[MAX_PATH] = "no curdir yet";
+	ret = fopen(fullName, mode);
 	if (!ret) {
+		errorexit("can't open file '%s' errno %d, mode '%s' curdir '%s'", fullName, errno, mode, curdir);
+	}
+	return ret;
+/*	if (!ret) {
 		pushandsetdir("common");
 		ret=fopen(name,mode);
 		popdir();

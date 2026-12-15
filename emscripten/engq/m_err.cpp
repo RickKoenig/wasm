@@ -8,9 +8,10 @@ void errorexit(const C8* fmt,...)
 	va_start(arglist,fmt);
 	vsprintf(errorstr,fmt,arglist);
 	va_end(arglist);
-	logger("ERROR: '%s'\nadded from ERROR: MEMCLEAN\n",errorstr);
+	logger("ERROR: <%s>\nadded from ERROR: MEMCLEAN\n",errorstr);
 	//MessageBox((HWND)wininfo.MainWindow,errorstr,"There has been an error...",MB_ICONERROR|MB_OK);
 	wininfo.closerequested = true;
+	exit(1);
 	
 }
 
@@ -21,7 +22,7 @@ void error(const C8* fmt,...)
 	va_start(arglist,fmt);
 	vsprintf(errorstr,fmt,arglist);
 	va_end(arglist);
-	logger("WARNING: '%s'\n",errorstr);
+	logger("WARNING: <%s>\n",errorstr);
 	//MessageBox((HWND)wininfo.MainWindow,errorstr,"This is just a warning...",MB_ICONERROR|MB_OK);
 }
 

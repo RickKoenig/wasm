@@ -29,7 +29,7 @@ add_library(${PROJECT_NAME} STATIC
     #math_abstract.cpp
     #m_audio.cpp
     m_bitmap32.cpp
-    #m_bitmap8.cpp
+    m_bitmap8.cpp
     #m_chunk.cpp
     m_debp.cpp
     #m_device.cpp
@@ -39,9 +39,9 @@ add_library(${PROJECT_NAME} STATIC
     #m_floatconv.cpp
     m_gfx.cpp
     #m_gfx_dds.cpp
-    #m_gfx_jpg.cpp
+    m_gfx_jpg.cpp
     #m_gfx_lbm.cpp
-    #m_gfx_pcx.cpp
+    m_gfx_pcx.cpp
     #m_gfx_png.cpp
     #m_gfx_tga.cpp
     #m_input.cpp

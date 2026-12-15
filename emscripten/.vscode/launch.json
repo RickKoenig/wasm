@@ -4,6 +4,28 @@
     // For more information, visit: https://go.microsoft.com/fwlink/?linkid=830387
     "version": "0.2.0",
     "configurations": [
+        
+        {
+            "type": "cppvsdbg",
+            "request": "launch",
+            "name": "Debug engqtest",
+            "program": "${workspaceFolder}/engqtest/engqtest_d.exe",
+            "cwd": "${workspaceFolder}/engqtest",
+            "console": "integratedTerminal",
+            "presentation": {
+                "group": "07"
+            }       
+        },
+        {
+            "type": "chrome",
+            "request": "launch",
+            "name": "Launch Chrome against localhost, engqtest",
+            "url": "http://localhost:88/webasm/emscripten/engqtest/engqtest.html",
+            "webRoot": "${workspaceFolder}",
+            "presentation": {
+                "group": "07"
+            }       
+        },
         {
             "type": "cppvsdbg",
             "request": "launch",
@@ -86,27 +108,6 @@
             "webRoot": "${workspaceFolder}",
             "presentation": {
                 "group": "40"
-            }       
-        },
-        {
-            "type": "cppvsdbg",
-            "request": "launch",
-            "name": "Debug engqtest",
-            "program": "${workspaceFolder}/engqtest/engqtest_d.exe",
-            "cwd": "${workspaceFolder}/engqtest",
-            "console": "integratedTerminal",
-            "presentation": {
-                "group": "50"
-            }       
-        },
-        {
-            "type": "chrome",
-            "request": "launch",
-            "name": "Launch Chrome against localhost, engqtest",
-            "url": "http://localhost:88/webasm/emscripten/engqtest/engqtest.html",
-            "webRoot": "${workspaceFolder}",
-            "presentation": {
-                "group": "50"
             }       
         },
         {

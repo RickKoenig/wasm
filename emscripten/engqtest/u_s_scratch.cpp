@@ -3685,6 +3685,7 @@ void scratchinit()
 	grovertest();
 #endif
 	threatbm = gfxread32("dhs_threat1.jpg");
+	//threatbm = gfxread32("sysfont.pcx");
 #ifdef DEBUGTEST
 	vector<int> someints;
 	int someints2[] = {2,3,5,7,11};
@@ -3747,7 +3748,7 @@ void scratchdraw2d()
 	C32 col;
 //	video_lock();
 	clipclear32(B32,C32(0,0,255));
-	//clipblit32(threatbm,B32,0,0,20,20,threatbm->size.x,threatbm->size.y);
+	clipblit32(threatbm,B32,0,0,20,20,threatbm->size.x,threatbm->size.y);
 	clipcircle32(B32,100,100,5,C32RED);
 	clipcircle32(B32,120,100,5,C32GREEN);
 	clipcircle32(B32,140,100,5,C32BLUE);

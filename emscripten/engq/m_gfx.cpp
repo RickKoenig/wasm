@@ -1,7 +1,7 @@
 #include <m_eng.h>
-#ifdef KEEP
 #include "m_gfx_jpg.h"
 #include "m_gfx_pcx.h"
+#ifdef KEEP
 #include "m_gfx_tga.h"
 #include "m_gfx_dds.h"
 #include "m_gfx_png.h"
@@ -24,7 +24,6 @@ void gfxwrite32(const C8* fname,const struct bitmap32* d32)
 
 struct bitmap32* gfxread32(const C8* fname)
 {
-#ifdef KEEP
 	// see if this breaks everything !?
 	if (!fname || !fname[0])
 		return 0;
@@ -42,25 +41,29 @@ struct bitmap32* gfxread32(const C8* fname)
 		struct bitmap8* d8=gfxread8_pcx(fname,dacs);
 		d32=convert8to32(d8,dacs);
 		bitmap8free(d8);
+	}
+#ifdef KEEP
 	} else if (!my_stricmp(ext,"lbm")||!my_stricmp(ext,"bbm")) {
 		struct bitmap8* d8=gfxread8_lbm(fname,dacs);
 		d32=convert8to32(d8,dacs);
 		bitmap8free(d8);
 	} else if (!my_stricmp(ext,"tga"))
 		d32=gfxread32_tga(fname);
+#endif
 	else if (!my_stricmp(ext,"jpg"))
 		d32=gfxread32_jpg(fname);
+#ifdef KEEP
 	else if (!my_stricmp(ext,"dds"))
 		d32=gfxread32_dds(fname);
 	else if (!my_stricmp(ext,"png"))
 		d32=gfxread32_png(fname);
+#endif
 	else
 		d32=bitmap32alloc(8,8,C32LIGHTMAGENTA);
+	logger("returning\n");
 	return d32;
-#else
-	return bitmap32alloc(8,8,C32LIGHTMAGENTA);
-#endif
 }
+
 #ifdef KEEP
 struct bitmap8* gfxread8(const C8* fname,C32* dacs)
 {

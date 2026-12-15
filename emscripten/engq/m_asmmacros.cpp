@@ -22,13 +22,15 @@ void READCW(U32& cw)
 {
 }
 
+// for now, assume everything is rounded
 void F2INT(float f, S32& s)
 {
+    s = static_cast<S32>(round(f));
 
 }
 
 void F2INT(float f, U32& u)
 {
-
+    u = static_cast<U32>(round(f));
 }
 
