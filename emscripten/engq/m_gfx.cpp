@@ -4,7 +4,9 @@
 #ifdef KEEP
 #include "m_gfx_tga.h"
 #include "m_gfx_dds.h"
+#endif
 #include "m_gfx_png.h"
+#ifdef KEEP
 #include "m_gfx_lbm.h"
 #endif
 
@@ -55,9 +57,10 @@ struct bitmap32* gfxread32(const C8* fname)
 #ifdef KEEP
 	else if (!my_stricmp(ext,"dds"))
 		d32=gfxread32_dds(fname);
-	else if (!my_stricmp(ext,"png"))
-		d32=gfxread32_png(fname);
 #endif
+	else if (!my_stricmp(ext,"png"))
+		// doesn't use fopen(2) so get fname set right
+		d32=gfxread32_png(makeFullPath(fname).c_str());
 	else
 		d32=bitmap32alloc(8,8,C32LIGHTMAGENTA);
 	logger("returning\n");

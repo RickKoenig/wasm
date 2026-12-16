@@ -94,6 +94,24 @@ void main_init()
         winHeight
     );
 
+	videoinfo.wx = winWidth;
+	videoinfo.wy = winHeight;
+
+	if (!video3dinfo.sysfont) {
+		pushandsetdir("common");
+		video3dinfo.sysfont=gfxread32("sysfont.pcx");
+		video3dinfo.sysfont2=gfxread32("font0.png");
+		makeblackxpar(video3dinfo.sysfont,"sysfont"); // not necessary
+		makeblackxpar(video3dinfo.sysfont2,"sysfont2");
+		video3dinfo.smallfont = new softfont("sysfont.pcx",8,8,16,8);
+		video3dinfo.mediumfont = new softfont("sysfont.pcx", 8, 8, 16, 8, 2, 2);
+		video3dinfo.largefont = new softfont("font0.png", 16, 32, 8, 16);
+		popdir();
+	} else {
+		logger("sysfont already loaded...\n");
+	}
+
+
 
 	maininit();
 	//scr_init();
@@ -120,6 +138,20 @@ bool main_proc()
 void main_exit() {
 	mainexit();
 	//scr_exit();
+
+	if (video3dinfo.sysfont) {
+		bitmap32free(video3dinfo.sysfont);
+		bitmap32free(video3dinfo.sysfont2);
+		delete video3dinfo.smallfont;
+		delete video3dinfo.mediumfont;
+		delete video3dinfo.largefont;
+		video3dinfo.sysfont=0;
+		video3dinfo.sysfont2=0;
+		video3dinfo.smallfont = 0;
+		video3dinfo.mediumfont = 0;
+		video3dinfo.largefont = 0;
+	}
+
 
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);

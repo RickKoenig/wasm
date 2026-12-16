@@ -3686,6 +3686,7 @@ void scratchinit()
 #endif
 	threatbm = gfxread32("dhs_threat1.jpg");
 	//threatbm = gfxread32("sysfont.pcx");
+	//threatbm = gfxread32("font0.png");
 #ifdef DEBUGTEST
 	vector<int> someints;
 	int someints2[] = {2,3,5,7,11};
@@ -3759,9 +3760,7 @@ void scratchdraw2d()
 	clipcircle32(B32,400,300,50,C32WHITE);
 	clipline32(B32,0,0,639,479,C32WHITE);
 	clipline32(B32,0,479,639,0,C32WHITE);
-#ifdef KEEP
 	outtextxyf32(B32,WX/2,WY-16,C32LIGHTRED,"H I   T H E R E %d !!!",3+4);
-#endif
 	cliprecto32(B32,MX+40,MY   ,16,10,C32WHITE);
 	cliprecto32(B32,MX+40,MY+40,16,10,C32WHITE);
 	cliprecto32(B32,MX+40,MY-40,16,10,C32WHITE);

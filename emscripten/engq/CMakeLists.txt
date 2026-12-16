@@ -42,7 +42,8 @@ add_library(${PROJECT_NAME} STATIC
     m_gfx_jpg.cpp
     #m_gfx_lbm.cpp
     m_gfx_pcx.cpp
-    #m_gfx_png.cpp
+    m_gfx_png.cpp
+    LodePNG/lodepng.cpp
     #m_gfx_tga.cpp
     #m_input.cpp
     m_matrix.cpp
@@ -72,6 +73,14 @@ add_library(${PROJECT_NAME} STATIC
 
     fileSystemInit.cpp
     m_asmmacros.cpp
+)
+
+if(MSVC)
+    add_compile_options(/MP)
+endif()
+
+set_source_files_properties(LodePNG/lodepng.cpp PROPERTIES
+    COMPILE_OPTIONS "-Wno-dangling-else"
 )
 
 target_compile_definitions(${PROJECT_NAME} PRIVATE _CRT_SECURE_NO_WARNINGS)

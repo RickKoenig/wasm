@@ -11,6 +11,7 @@ void loggerexit(); // tenative close of logfile at end of program, ignored, clos
 void loggerclose(); // for unhandled exception filter, OS might not close
 
 // alternate fopen, use same old fclose
+string makeFullPath(const C8* fname); // for functions that don't use fopen(2)
 FILE *fopen2(const C8 *name,const C8 *mode);
 
 U32 getfilesize(FILE* fh);

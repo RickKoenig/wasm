@@ -1122,7 +1122,7 @@ void makeblackxpar(bitmap32* b,string name)
 	S32 npix = b->size.x*b->size.y;
 	for (S32 i=0;i<npix;++i) {
 		U32 v = b->data[i].c32;
-		if ((v & 0xffffff) == 0) {
+		if ((v & 0xffffff00) == 0) {
 			v = 0;
 			b->data[i].c32 = v;
 		}

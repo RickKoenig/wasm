@@ -1,7 +1,7 @@
 #define INCLUDE_WINDOWS
 #include <m_eng.h>
 #include "m_perf.h"
-#ifdef KEEP
+//#ifdef KEEP
 #ifdef KEEP
 #include "m_vid_gdi.h"
 #include "m_vid_ddraw.h"
@@ -25,13 +25,15 @@ bitmap32 dummy32={
 	{{0,0},{0,0}},
 	0,
 };
-#endif
+//#endif
 vi videoinfo;
+#if 0
 bitmap32 dummy32={
 	{0,0},
 	{{0,0},{0,0}},
 	0,
 };
+#endif
 #ifdef KEEP
 
 // internal

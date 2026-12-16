@@ -202,19 +202,24 @@ void loggervs(const C8* fmt,va_list arglist)
 	}*/
 }
 
+string makeFullPath(const C8* fname)
+{
+	string ret("fileData/");
+	ret += fname;
+	return ret;
+}
+
 // alternate fopen uses same old fclose
 FILE* fopen2(const C8* name,const C8* mode)
 {
 	//return fopen(name, mode);
 	FILE* ret = NULL;
-	C8 fullName[256];
-	strcpy(fullName, "fileData/");
-	strcat(fullName, name);
+	string fullName = makeFullPath(name);
 	
 	C8 curdir[MAX_PATH] = "no curdir yet";
-	ret = fopen(fullName, mode);
+	ret = fopen(fullName.c_str(), mode);
 	if (!ret) {
-		errorexit("can't open file '%s' errno %d, mode '%s' curdir '%s'", fullName, errno, mode, curdir);
+		errorexit("can't open file '%s' errno %d, mode '%s' curdir '%s'", fullName.c_str(), errno, mode, curdir);
 	}
 	return ret;
 /*	if (!ret) {

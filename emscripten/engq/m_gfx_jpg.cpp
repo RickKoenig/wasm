@@ -1613,8 +1613,6 @@ struct bitmap32* gfxread32_jpg(const C8* fname)
 {
 	fnamec=fname;
 	FILE* fp=fopen2(fname,"rb");
-	if (!fp)
-		logger("WARNING: can't read jpeg '%s'\n",fname);
 	bitmap32* ret=jpegread(fp);
 	logger("jpeg read bm = %d %d\n", ret->size.x, ret->size.y);
 	fclose(fp);

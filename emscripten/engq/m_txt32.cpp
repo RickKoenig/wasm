@@ -258,7 +258,7 @@ void outtextxybfc32(struct bitmap32* b,S32 x,S32 y,C32 colf,C32 colb,const C8* f
 	outtextxyb32(b,x-(strlen(str)<<2),y-4,colf,colb,str);
 }
 
-softfont::softfont(C8* filename,S32 gxa,S32 gya,S32 cxa,S32 cya, S32 scaleUpX, S32 scaleUpY)
+softfont::softfont(const C8* filename,S32 gxa,S32 gya,S32 cxa,S32 cya, S32 scaleUpX, S32 scaleUpY)
 {
 	font = gfxread32(filename);
 	if (scaleUpX == 2 || scaleUpY == 2) {
