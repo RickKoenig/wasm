@@ -545,8 +545,9 @@ void doscriptline(string first,string second)
 		if (j!=ndv)
 			break;
 	}
-	if (it == debvars.end())
-		logger("WARNING: entry '%s' in file '%s' IS NOT in the debvar list\n",first.c_str(),gscriptfile.c_str());
+	if (it == debvars.end()) {
+		//logger("WARNING: entry '%s' in file '%s' IS NOT in the debvar list\n",first.c_str(),gscriptfile.c_str());
+	}
 #endif
 }
 

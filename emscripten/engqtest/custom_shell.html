@@ -6,7 +6,7 @@
   <style>
     body { margin: 0; background: rgb(153, 17, 76);  justify-content: center; align-items: center; height: 100vh; }
     canvas { width: 800px; height: 600px; margin: 0 auto; display: block;}
-    textarea { height: 200px; width: 600px; background: #352879; color: #fff; border: none; border-top: 1px solid #333; padding: 8px; resize: both; font-family: monospace; margin: 0 auto; display: block;}  
+    textarea { margin: 0; height: 275px; width: 800px; background: #352879; color: #fff; border: none; border-top: 1px solid #333; padding: 8px; resize: both; font-family: monospace; margin: 0 auto; display: block;}  
 </style>
 </head>
 <body>
@@ -15,6 +15,7 @@
   <textarea id="output" readonly></textarea>
   <script>
     const outputElement = document.getElementById('output');
+    outputElement.value = "-- console --\n";
     var Module = {
       canvas: (function() {
         return document.getElementById('canvas');

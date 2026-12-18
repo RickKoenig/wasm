@@ -29,6 +29,7 @@ SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]) {
 SDL_AppResult SDL_AppIterate(void *appstate) {
 	//logger("main proc\n");
     if (!fileSystemReady()) {
+		logger("filesystem not ready YET\n");
 		return SDL_APP_CONTINUE;
 	}
 	if (!filesAreReady) {
@@ -67,8 +68,14 @@ void SDL_AppQuit(void *appstate, SDL_AppResult result) {
 void main_init() 
 {
     printf("SDL version compiled = %d.%d.%d\n", SDL_MAJOR_VERSION, SDL_MINOR_VERSION, SDL_MICRO_VERSION);
-    printf("sizeof void* = %zu\n", sizeof (void *));
+    printf("sizeof void* = %zu, U8 = %zu, U16 = %zu, U32 = %zu, U64 = %zu\n"
+		, sizeof(void *), sizeof(U8), sizeof(U16), sizeof(U32), sizeof(U64));
 
+#ifdef NDEBUG
+    printf("RELEASE MODE\n");
+#else
+    printf("DEBUG MODE\n");
+#endif
 
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
@@ -97,6 +104,37 @@ void main_init()
 	videoinfo.wx = winWidth;
 	videoinfo.wy = winHeight;
 
+	logger("current directory\n");
+	C8* curdir = SDL_GetCurrentDirectory();
+	logger("Current directory: '%s'\n", curdir);
+	SDL_free(curdir);
+
+	const C8* fileData = "fileData";
+	logger("try read only directory '%s'\n", fileData);
+	int count = 0;
+    char **files = SDL_GlobDirectory(fileData, NULL, NULL, &count);
+    if (files) {
+		SDL_Log("Found %d matching files:", count);
+		for (int i = 0; i < count; ++i) {
+			logger("  [%d] %s\n", i, files[i]);
+		}
+		// Free the entire list with a single SDL_free() call
+		SDL_free(files);
+    }
+
+	const C8* saveData = "saveData";
+	logger("try save directory '%s'\n", saveData);
+	count = 0;
+    files = SDL_GlobDirectory(saveData, NULL, NULL, &count);
+    if (files) {
+		SDL_Log("Found %d matching files:", count);
+		for (int i = 0; i < count; ++i) {
+			logger("  [%d] %s\n", i, files[i]);
+		}
+		// Free the entire list with a single SDL_free() call
+		SDL_free(files);
+    }
+
 	if (!video3dinfo.sysfont) {
 		pushandsetdir("common");
 		video3dinfo.sysfont=gfxread32("sysfont.pcx");
@@ -111,6 +149,7 @@ void main_init()
 		logger("sysfont already loaded...\n");
 	}
 
+	loadconfigfile("config.txt", wininfovars, nwininfovars);
 
 
 	maininit();

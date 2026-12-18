@@ -8,6 +8,7 @@
 #endif
 #include "m_perf.h"
 
+
 //#define RENAMESHADERS // never call this code again !!!
 //#define PERSORTHO // perspective test with y,z to ys,zp and w
 //#define HAIL1 // basic updown and counts
@@ -3520,6 +3521,34 @@ bitmap32* threatbm;
 
 //} // end anonymous namespace
 
+void countFile(const char* fname) {
+    printf("\nCOUNT filename = '%s'\n", fname);
+    int fCount = 0;
+    
+    // 1. Read the existing frameCounter (if the file exists)
+    std::ifstream infile(fname);
+    if (infile.is_open()) {
+        infile >> fCount;
+        std::cout << "read fCount at " << fCount << std::endl;
+        infile.close();
+    } else {
+        std::cout << "Failed to open file for READ!" << std::endl;
+    }
+
+    // 2. Increment and display
+    ++fCount;
+    std::cout << "NEW frameCounter value: " << fCount << std::endl;
+
+    // 3. Write the updated value back to the virtual filesystem
+    std::ofstream outfile(fname);
+    if (outfile.is_open()) {
+        outfile << fCount;
+        outfile.close();
+    } else {
+        std::cout << "Failed to open file for WRITE!" << std::endl;
+    }
+}
+
 void scratchinit()
 {
 	logger("scratchinit\n");
@@ -3684,6 +3713,9 @@ void scratchinit()
 #ifdef GROVERTEST
 	grovertest();
 #endif
+
+    countFile(PATH_SAVE"counter.txt");
+
 	threatbm = gfxread32("dhs_threat1.jpg");
 	//threatbm = gfxread32("sysfont.pcx");
 	//threatbm = gfxread32("font0.png");
@@ -3721,7 +3753,7 @@ void scratchproc()
 {
 	static int count;
 	if (count % 60 == 0) {
-		logger("scratchproc %d\n", count++);
+		//logger("scratchproc %d\n", count++);
 	}
 	++count;
 //	changestate(NOSTATE);

@@ -38,6 +38,7 @@
 #include <complex> // new addition 2018_2_7
 #include <typeinfo> // rtti
 #include <string.h>
+#include <fstream>
 #ifdef INCLUDE_WINDOWS
 //#include <windows.h>
 //#include <windowsx.h>

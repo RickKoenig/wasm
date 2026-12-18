@@ -61,9 +61,10 @@ struct bitmap32* gfxread32(const C8* fname)
 	else if (!my_stricmp(ext,"png"))
 		// doesn't use fopen(2) so get fname set right
 		d32=gfxread32_png(makeFullPath(fname).c_str());
-	else
+	else {
 		d32=bitmap32alloc(8,8,C32LIGHTMAGENTA);
-	logger("returning\n");
+		logger("can't find '%s' returning default bitmap\n", fname);
+	}
 	return d32;
 }
 

@@ -30,7 +30,6 @@ extern int showcheckboxes;
 extern int showphysics;
 struct menuvar wininfovars[]={
 	{"@lightred@---- wininfo timer --",0,D_VOID,0},
-#ifdef KEEP
 	{"globalname",&wininfo.globalname,D_STRING},
 	{"fpswanted",&wininfo.fpswanted,D_INT,1},
 	{"hiprioritywanted",&wininfo.hiprioritywanted,D_INT|D_RDONLY,1},
@@ -74,9 +73,11 @@ struct menuvar wininfovars[]={
 	{"gamexyidx",&videoinfo.gamexyidx,D_INT|D_RDONLY},
 	{"dumpbws",&wininfo.dumpbws,D_INT,1},
 	{"dumpbwo",&wininfo.dumpbwo,D_INT,1},
+#ifdef KEEP
 	{"showcheckboxes",&showcheckboxes,D_INT,1},
 	{"showphysics",&showphysics,D_INT,1},
 	{"relquat",&wininfo.relquat,D_INT,1},
+#endif
 	{"@lightcyan@---- videoinfo settings -------------------",0,D_VOID,0},
 	{"wx",&videoinfo.wx,D_INT|D_RDONLY},
 	{"wy",&videoinfo.wy,D_INT|D_RDONLY},
@@ -84,6 +85,7 @@ struct menuvar wininfovars[]={
 	{"sy",&videoinfo.sy,D_INT|D_RDONLY},
 //	{"defaultx",&GX,D_INT|D_RDONLY},
 //	{"defaulty",&GY,D_INT|D_RDONLY},
+#ifdef KEEP
 	{"video_maindriver",&videoinfo.video_maindriver,D_INT|D_RDONLY},
 	{"video_subdriver",&videoinfo.video_subdriver,D_INT|D_RDONLY},
 //	{"video_fullscreen",&videoinfo.video_fullscreen,D_INT|D_RDONLY},
