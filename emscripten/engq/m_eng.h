@@ -39,6 +39,7 @@
 #include <typeinfo> // rtti
 #include <string.h>
 #include <fstream>
+#include <filesystem>
 #ifdef INCLUDE_WINDOWS
 //#include <windows.h>
 //#include <windowsx.h>

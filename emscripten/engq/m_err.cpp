@@ -25,4 +25,3 @@ void error(const C8* fmt,...)
 	logger("WARNING: <%s>\n",errorstr);
 	//MessageBox((HWND)wininfo.MainWindow,errorstr,"This is just a warning...",MB_ICONERROR|MB_OK);
 }
-

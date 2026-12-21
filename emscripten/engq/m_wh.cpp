@@ -109,12 +109,12 @@ void main_init()
 	logger("Current directory: '%s'\n", curdir);
 	SDL_free(curdir);
 
-	const C8* fileData = "fileData";
-	logger("try read only directory '%s'\n", fileData);
+	const C8* fileData = PATH_READ;
+	logger("try read only directory '%s'\n", PATH_READ);
 	int count = 0;
-    char **files = SDL_GlobDirectory(fileData, NULL, NULL, &count);
+    char **files = SDL_GlobDirectory(PATH_READ, NULL, NULL, &count);
     if (files) {
-		SDL_Log("Found %d matching files:", count);
+		logger("Found %d matching files\n", count);
 		for (int i = 0; i < count; ++i) {
 			logger("  [%d] %s\n", i, files[i]);
 		}
@@ -122,12 +122,36 @@ void main_init()
 		SDL_free(files);
     }
 
-	const C8* saveData = "saveData";
-	logger("try save directory '%s'\n", saveData);
+	const C8* saveData = PATH_SAVE;
+	logger("try save directory '%s'\n", PATH_SAVE);
 	count = 0;
-    files = SDL_GlobDirectory(saveData, NULL, NULL, &count);
+    files = SDL_GlobDirectory(PATH_SAVE, NULL, NULL, &count);
     if (files) {
-		SDL_Log("Found %d matching files:", count);
+		logger("Found %d matching files\n", count);
+		for (int i = 0; i < count; ++i) {
+			logger("  [%d] %s\n", i, files[i]);
+		}
+		// Free the entire list with a single SDL_free() call
+		SDL_free(files);
+    }
+
+	logger("try read only directory 'subdir' %s'\n", PATH_READ);
+	count = 0;
+    files = SDL_GlobDirectory((string(PATH_READ) + "/subdir").c_str(), NULL, NULL, &count);
+    if (files) {
+		logger("Found %d matching files\n", count);
+		for (int i = 0; i < count; ++i) {
+			logger("  [%d] %s\n", i, files[i]);
+		}
+		// Free the entire list with a single SDL_free() call
+		SDL_free(files);
+    }
+
+	logger("try save directory 'a' '%s'\n", PATH_SAVE);
+	count = 0;
+    files = SDL_GlobDirectory((string(PATH_SAVE) + "/a").c_str(), NULL, NULL, &count);
+    if (files) {
+		logger("Found %d matching files\n", count);
 		for (int i = 0; i < count; ++i) {
 			logger("  [%d] %s\n", i, files[i]);
 		}

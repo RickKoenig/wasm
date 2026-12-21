@@ -163,9 +163,10 @@ void video_reload_mat2shader(const C8* fname)
 	if (na%2)
 		errorexit("bad mat2shader.txt");
 }
-
+#endif
 void video_setupwindow(S32 x,S32 y)//,U32 bpp)
 {
+	/*
 	S32 i;
 	S32 setret=0;
 	if (islocked)
@@ -216,7 +217,10 @@ void video_setupwindow(S32 x,S32 y)//,U32 bpp)
 	video_paintwindow(0);
 	if (wininfo.usedirectinput && !wininfo.dinput_nomouse)
 		setmousexy(WX/2,WY/2);
+	*/
 }
+
+#ifdef KEEP
 
 script* video_getnmaindrivers()
 {

@@ -59,7 +59,7 @@ struct bitmap32* gfxread32(const C8* fname)
 		d32=gfxread32_dds(fname);
 #endif
 	else if (!my_stricmp(ext,"png"))
-		// doesn't use fopen(2) so get fname set right
+		// doesn't use fopen2 so get fname set right
 		d32=gfxread32_png(makeFullPath(fname).c_str());
 	else {
 		d32=bitmap32alloc(8,8,C32LIGHTMAGENTA);

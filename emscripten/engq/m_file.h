@@ -11,7 +11,7 @@ void loggerexit(); // tenative close of logfile at end of program, ignored, clos
 void loggerclose(); // for unhandled exception filter, OS might not close
 
 // alternate fopen, use same old fclose
-string makeFullPath(const C8* fname); // for functions that don't use fopen(2)
+string makeFullPath(const C8* fname, bool write = false); // for functions that don't use fopen2
 FILE *fopen2(const C8 *name,const C8 *mode);
 
 U32 getfilesize(FILE* fh);
@@ -28,7 +28,7 @@ void filewriteU16LE(FILE* fh,U32 d); // writes using little endian 8086
 void filewriteU32BE(FILE* fh,U32 d);
 void filewriteU32LE(FILE* fh,U32 d);
 
-S32 fileexist(const C8* name);
+bool fileexist(const C8* name);
 C8* fileload(const C8* name,S32 extra=0); // fileunload with delete[]
 vector<U8> fileload_bin(const C8* name);
 bool filesave_bin(const C8* name, const vector<U8>& bin);

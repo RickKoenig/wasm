@@ -9,8 +9,9 @@ void fileSystemInit()
 #ifdef __EMSCRIPTEN__
 // Mount IDBFS and flip fs_ready to true (1) once IndexedDB finishes syncing
     EM_ASM({
-        FS.mkdir('/saveData');
-        FS.mount(IDBFS, {autoPersist: true}, '/saveData');
+        const saveMount = '/' + 'saveData';
+        FS.mkdir(saveMount);
+        FS.mount(IDBFS, {autoPersist: true}, saveMount);
         FS.syncfs(true, function(err) {
             if (err) {
                 console.error('IDBFS load error:', err);

@@ -3524,9 +3524,12 @@ bitmap32* threatbm;
 void countFile(const char* fname) {
     printf("\nCOUNT filename = '%s'\n", fname);
     int fCount = 0;
+
     
     // 1. Read the existing frameCounter (if the file exists)
-    std::ifstream infile(fname);
+	string fr = makeFullPath(fname);
+	logger("countFile read path = '%s'\n", fr.c_str());
+    std::ifstream infile(fr.c_str());
     if (infile.is_open()) {
         infile >> fCount;
         std::cout << "read fCount at " << fCount << std::endl;
@@ -3540,7 +3543,9 @@ void countFile(const char* fname) {
     std::cout << "NEW frameCounter value: " << fCount << std::endl;
 
     // 3. Write the updated value back to the virtual filesystem
-    std::ofstream outfile(fname);
+	string fw = makeFullPath(fname, true);
+	logger("countFile write path = '%s'\n", fw.c_str());
+    std::ofstream outfile(fw.c_str());
     if (outfile.is_open()) {
         outfile << fCount;
         outfile.close();
@@ -3620,11 +3625,11 @@ void scratchinit()
 	bool isn = my_isnan(f);
 	logger("isnan = %d\n", isn);
 #endif
-#ifdef KEEP
+//#ifdef KEEP
 	video_setupwindow(1024,768);
 	pushandsetdir("scratch");
-	testtinyxml();
-#endif
+	//testtinyxml();
+//#endif
 //	testpolynomial();
 #ifdef LEIATEST1
 	testLeastInterval();
@@ -3714,7 +3719,33 @@ void scratchinit()
 	grovertest();
 #endif
 
-    countFile(PATH_SAVE"counter.txt");
+// test filesystem
+
+	bool doTestfiles = true;
+	if (doTestfiles) {
+		const C8* testfiles[] {
+			"hi",
+			"ho",
+			"counter.txt",
+			"subdir/subber.txt",
+			"config.txt"
+
+		};
+		for (const C8* testfile : testfiles) {
+			const string outfile = makeFullPath(testfile);
+			logger("test file = '%s', outfile = '%s'\n", testfile, outfile.c_str());
+		}
+		for (const C8* testfile : testfiles) {
+			bool exists = fileexist(testfile);
+			logger("test file = '%s', outfile = '%d'\n", testfile, exists);
+		}
+		filesystem::create_directories("saveData/a/b");
+		FILE* fw = fopen2("a/b/c.txt", "w");
+		fprintf(fw, "some deep directories");
+		fclose(fw);
+	}
+
+    countFile("counter.txt");
 
 	threatbm = gfxread32("dhs_threat1.jpg");
 	//threatbm = gfxread32("sysfont.pcx");
@@ -3822,9 +3853,9 @@ void scratchexit()
 {
 	logger("scratchexit\n");
 	bitmap32free(threatbm);
-#ifdef KEEP
+//#ifdef KEEP
 	popdir();
-#endif
+//#endif
 //	delete rl;
 #ifdef PERSORTHO
 	removedebvars("pers");

@@ -195,26 +195,47 @@ void logger(const C8* fmt,...)
 
 void loggervs(const C8* fmt,va_list arglist)
 {
-	/*
+	/*\\
 	if (flogger) {
 		loggerspace(indent);
 		vfprintf(flogger,fmt,arglist);
 	}*/
 }
 
-string makeFullPath(const C8* fname)
+string makeFullPath(const C8* fname, bool write)
 {
-	string ret("fileData/");
-	ret += fname;
-	return ret;
+	string savePath(PATH_SAVE);
+	savePath = savePath + "/" + fname;
+	bool writeExists = false;
+	if (!write) {
+		FILE* fs = fopen(savePath.c_str(), "r");
+		if (fs) {
+			fclose(fs);
+			writeExists = true;
+		}
+	}
+	if (write || writeExists) {
+		logger("makefullPath SAVEPATH = '%s' , %s\n", savePath.c_str(), write ? "WRITE" : "READ");
+		return savePath;
+	}
+	string readPath(PATH_READ);
+	readPath = readPath + "/" + fname;
+	logger("makefullPath READPATH = '%s' , %s\n", readPath.c_str(), write ? "WRITE" : "READ");
+	return readPath;
 }
 
 // alternate fopen uses same old fclose
 FILE* fopen2(const C8* name,const C8* mode)
 {
+	bool doWrite = false;
+	switch(mode[0]) {
+		case 'w':
+		case 'a':
+			doWrite = true;
+	}
 	//return fopen(name, mode);
 	FILE* ret = NULL;
-	string fullName = makeFullPath(name);
+	string fullName = makeFullPath(name, doWrite);
 	
 	C8 curdir[MAX_PATH] = "no curdir yet";
 	ret = fopen(fullName.c_str(), mode);
@@ -243,6 +264,25 @@ FILE* fopen2(const C8* name,const C8* mode)
 	}
 	*/
 	return ret;
+}
+
+bool fileexist(const C8* fname)
+{
+	string savePath(PATH_SAVE);
+	savePath = savePath + "/" + fname;
+	FILE* fs = fopen(savePath.c_str(), "r");
+	if (fs) {
+		fclose(fs);
+		return true;
+	}
+	string readPath(PATH_READ);
+	readPath = readPath + "/" + fname;
+	fs = fopen(readPath.c_str(), "r");
+	if (fs) {
+		fclose(fs);
+		return true;
+	}
+	return false;
 }
 
 C8* fileload(const C8* name,S32 extra) // fileunload with delete[]
@@ -318,30 +358,6 @@ void filesave_string(const C8* fname,string data) // fileunload with delete[]
 	FILE* fp=fopen2(fname,"wb");
 	fwrite(data.c_str(),1,len,fp);
 	fclose(fp);
-}
-
-S32 fileexist(const C8* name)
-{
-	return 1;
-	if (strlen(name) > 400)
-		return 0;
-	FILE* fp;
-	fp=fopen(name,"rb");
-	if (fp) {
-		fclose(fp);
-		return 1;
-	}
-	C8 cname[500];
-	strcpy(cname,"common/");
-	strcat(cname,name);
-//	pushandsetdir("common");
-	fp=fopen(cname,"rb");
-//	popdir();
-	if (fp) {
-		fclose(fp);
-		return 1;
-	}
-	return 0;
 }
 
 U32 getfilesize(FILE* fh)
@@ -675,5 +691,3 @@ char* my_itoa(int val,char* str,int base)
     sprintf(str,"%d",val);
     return str;
 }
-
-
