@@ -1,6 +1,6 @@
 enum {
-#ifdef KEEP
 	STATE_MAINMENU, // 0
+#ifdef KEEP
 	STATE_USER0, // 1
 	STATE_USER1, // 2
 	STATE_USER2, // 3

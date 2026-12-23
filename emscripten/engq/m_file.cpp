@@ -204,7 +204,11 @@ void loggervs(const C8* fmt,va_list arglist)
 
 string makeFullPath(const C8* fname, bool write)
 {
+	const C8* curDir = getcurdir();
 	string savePath(PATH_SAVE);
+	if (curDir[0]) {
+		savePath = savePath + "/" + curDir;
+	}
 	savePath = savePath + "/" + fname;
 	bool writeExists = false;
 	if (!write) {
@@ -219,6 +223,9 @@ string makeFullPath(const C8* fname, bool write)
 		return savePath;
 	}
 	string readPath(PATH_READ);
+	if (curDir[0]) {
+		readPath = readPath + "/" + curDir;
+	}
 	readPath = readPath + "/" + fname;
 	logger("makefullPath READPATH = '%s' , %s\n", readPath.c_str(), write ? "WRITE" : "READ");
 	return readPath;
@@ -268,7 +275,11 @@ FILE* fopen2(const C8* name,const C8* mode)
 
 bool fileexist(const C8* fname)
 {
+	const C8* curDir = getcurdir();
 	string savePath(PATH_SAVE);
+	if (curDir[0]) {
+		savePath = savePath + "/" + curDir;
+	}
 	savePath = savePath + "/" + fname;
 	FILE* fs = fopen(savePath.c_str(), "r");
 	if (fs) {
@@ -276,6 +287,9 @@ bool fileexist(const C8* fname)
 		return true;
 	}
 	string readPath(PATH_READ);
+	if (curDir[0]) {
+		readPath = readPath + "/" + curDir;
+	}
 	readPath = readPath + "/" + fname;
 	fs = fopen(readPath.c_str(), "r");
 	if (fs) {

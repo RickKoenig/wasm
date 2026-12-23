@@ -104,61 +104,6 @@ void main_init()
 	videoinfo.wx = winWidth;
 	videoinfo.wy = winHeight;
 
-	logger("current directory\n");
-	C8* curdir = SDL_GetCurrentDirectory();
-	logger("Current directory: '%s'\n", curdir);
-	SDL_free(curdir);
-
-	const C8* fileData = PATH_READ;
-	logger("try read only directory '%s'\n", PATH_READ);
-	int count = 0;
-    char **files = SDL_GlobDirectory(PATH_READ, NULL, NULL, &count);
-    if (files) {
-		logger("Found %d matching files\n", count);
-		for (int i = 0; i < count; ++i) {
-			logger("  [%d] %s\n", i, files[i]);
-		}
-		// Free the entire list with a single SDL_free() call
-		SDL_free(files);
-    }
-
-	const C8* saveData = PATH_SAVE;
-	logger("try save directory '%s'\n", PATH_SAVE);
-	count = 0;
-    files = SDL_GlobDirectory(PATH_SAVE, NULL, NULL, &count);
-    if (files) {
-		logger("Found %d matching files\n", count);
-		for (int i = 0; i < count; ++i) {
-			logger("  [%d] %s\n", i, files[i]);
-		}
-		// Free the entire list with a single SDL_free() call
-		SDL_free(files);
-    }
-
-	logger("try read only directory 'subdir' %s'\n", PATH_READ);
-	count = 0;
-    files = SDL_GlobDirectory((string(PATH_READ) + "/subdir").c_str(), NULL, NULL, &count);
-    if (files) {
-		logger("Found %d matching files\n", count);
-		for (int i = 0; i < count; ++i) {
-			logger("  [%d] %s\n", i, files[i]);
-		}
-		// Free the entire list with a single SDL_free() call
-		SDL_free(files);
-    }
-
-	logger("try save directory 'a' '%s'\n", PATH_SAVE);
-	count = 0;
-    files = SDL_GlobDirectory((string(PATH_SAVE) + "/a").c_str(), NULL, NULL, &count);
-    if (files) {
-		logger("Found %d matching files\n", count);
-		for (int i = 0; i < count; ++i) {
-			logger("  [%d] %s\n", i, files[i]);
-		}
-		// Free the entire list with a single SDL_free() call
-		SDL_free(files);
-    }
-
 	if (!video3dinfo.sysfont) {
 		pushandsetdir("common");
 		video3dinfo.sysfont=gfxread32("sysfont.pcx");
@@ -172,10 +117,10 @@ void main_init()
 	} else {
 		logger("sysfont already loaded...\n");
 	}
-
+	dirinit();
+	pushandsetdir("config");
 	loadconfigfile("config.txt", wininfovars, nwininfovars);
-
-
+	popdir();
 	maininit();
 	//scr_init();
 }
@@ -201,6 +146,7 @@ bool main_proc()
 void main_exit() {
 	mainexit();
 	//scr_exit();
+	direxit();
 
 	if (video3dinfo.sysfont) {
 		bitmap32free(video3dinfo.sysfont);
@@ -215,15 +161,10 @@ void main_exit() {
 		video3dinfo.largefont = 0;
 	}
 
-
-    SDL_DestroyRenderer(renderer);
+	SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
-
-
 }
-
-
 
 #ifdef KEEP
 #define INCLUDE_WINDOWS

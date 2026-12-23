@@ -21,6 +21,7 @@ add_executable(${PROJECT_NAME}
     rect.c
     deg2rad.cpp
     u_states.cpp
+    u_s_mainmenu.cpp
     u_s_scratch.cpp
     u_sysdebvars.cpp
 )

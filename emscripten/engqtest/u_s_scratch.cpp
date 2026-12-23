@@ -3625,11 +3625,8 @@ void scratchinit()
 	bool isn = my_isnan(f);
 	logger("isnan = %d\n", isn);
 #endif
-//#ifdef KEEP
 	video_setupwindow(1024,768);
-	pushandsetdir("scratch");
 	//testtinyxml();
-//#endif
 //	testpolynomial();
 #ifdef LEIATEST1
 	testLeastInterval();
@@ -3719,34 +3716,9 @@ void scratchinit()
 	grovertest();
 #endif
 
-// test filesystem
-
-	bool doTestfiles = true;
-	if (doTestfiles) {
-		const C8* testfiles[] {
-			"hi",
-			"ho",
-			"counter.txt",
-			"subdir/subber.txt",
-			"config.txt"
-
-		};
-		for (const C8* testfile : testfiles) {
-			const string outfile = makeFullPath(testfile);
-			logger("test file = '%s', outfile = '%s'\n", testfile, outfile.c_str());
-		}
-		for (const C8* testfile : testfiles) {
-			bool exists = fileexist(testfile);
-			logger("test file = '%s', outfile = '%d'\n", testfile, exists);
-		}
-		filesystem::create_directories("saveData/a/b");
-		FILE* fw = fopen2("a/b/c.txt", "w");
-		fprintf(fw, "some deep directories");
-		fclose(fw);
-	}
-
     countFile("counter.txt");
 
+	pushandsetdir("scratch");
 	threatbm = gfxread32("dhs_threat1.jpg");
 	//threatbm = gfxread32("sysfont.pcx");
 	//threatbm = gfxread32("font0.png");

@@ -1,26 +1,31 @@
-#define INCLUDE_WINDOWS
+//#define INCLUDE_WINDOWS
 #include <m_eng.h>
 
 ///////////// directory stuff
-static C8 currentdir[MAX_PATH]; 
+static C8 currentdir[MAX_PATH];
 #define MAXDIRSTACK 40
 static C8 dirstack[MAXDIRSTACK][MAX_PATH];
 static S32 dirstackp;
 
-static void strtolower(C8* s)
+void dirinit()
 {
-	while(*s) {
-		*s=tolower(*s);
-		++s;
-	}
-}
+	testDirectories();
+	//getexepath();
+	//strcpy(wininfo.datadir,exepath);
+	//strcat(wininfo.datadir,"\\");
+	//strtolower(winmain_datadir);
+	//strcat(wininfo.datadir,winmain_datadir);
+//	error("wininfo.datadir is '%s'",wininfo.datadir);
 
-static void strtolower(string& s)
+//	GetCurrentDirectory(MAX_PATH,path);
+//	error("path '%s'",path);
+}
+void direxit()
 {
-	S32 i=0;
-	while(s[i]) {
-		s[i]=tolower(s[i]);
-		++i;
+	if (dirstackp) {
+		error("dirstack still at %d\n",dirstackp);
+	} else {
+		logger("dirstack empty !!!!!!!!!!!! at %d\n",dirstackp);
 	}
 }
 
@@ -44,6 +49,8 @@ U32 setdir(const C8 *s) // returns true if setdir succeeded
 	strtolower(currentdir);
 	return r;
 #else
+	// TODO: try bool SDL_GetPathInfo(const char *path, SDL_PathInfo *info);
+	strcpy(currentdir, s);
 	return 1;
 #endif
 }
@@ -59,24 +66,175 @@ void pushdir()
 
 U32 pushandsetdir(const C8 *s)
 {
+	logger("into pushandsetdir '%s'\n", s);
 	pushdir();
 	return setdir(s);
 }
 
+U32 setdirdown(const C8* dn)
+{
+	string s = currentdir;
+	s += '/';
+	s += dn;
+	return setdir(s.c_str());
+}
+
+U32 pushandsetdirdown(const C8* s)
+{
+	pushdir();
+	return setdirdown(s);
+}
+
 U32 popdir()
 {
-//	logger("in popdir\n");
+	logger("into popdir\n");
 	if (dirstackp<=0)
 		errorexit("popdir: dirstack empty");
 	return setdir(dirstack[--dirstackp]);
 }
 
-U32 setdirdown(const C8* dn)
+const C8* getcurdir()
 {
-	string s=currentdir;
-	s+='\\';
-	s+=dn;
-	return setdir(s.c_str());
+	return currentdir;
+}
+
+void testDirectories() {
+	C8* curdir = SDL_GetCurrentDirectory();
+	logger("Current directory: '%s'\n", curdir);
+	SDL_free(curdir);
+
+	logger("try read only directory '%s'\n", PATH_READ);
+	int count = 0;
+    char **files = SDL_GlobDirectory(PATH_READ, NULL, NULL, &count);
+    if (files) {
+		logger("Found %d matching files\n", count);
+		for (int i = 0; i < count; ++i) {
+			logger("  [%d] %s\n", i, files[i]);
+		}
+		// Free the entire list with a single SDL_free() call
+		SDL_free(files);
+    }
+
+	logger("try read only directory 'subdir' %s'\n", PATH_READ);
+	count = 0;
+    files = SDL_GlobDirectory((string(PATH_READ) + "/subdir").c_str(), NULL, NULL, &count);
+    if (files) {
+		logger("Found %d matching files\n", count);
+		for (int i = 0; i < count; ++i) {
+			logger("  [%d] %s\n", i, files[i]);
+		}
+		// Free the entire list with a single SDL_free() call
+		SDL_free(files);
+    }
+
+	logger("try save directory '%s'\n", PATH_SAVE);
+	count = 0;
+    files = SDL_GlobDirectory(PATH_SAVE, NULL, NULL, &count);
+    if (files) {
+		logger("Found %d matching files\n", count);
+		for (int i = 0; i < count; ++i) {
+			logger("  [%d] %s\n", i, files[i]);
+		}
+		// Free the entire list with a single SDL_free() call
+		SDL_free(files);
+    }
+
+	logger("try save directory 'a' '%s'\n", PATH_SAVE);
+	count = 0;
+    files = SDL_GlobDirectory((string(PATH_SAVE) + "/a").c_str(), NULL, NULL, &count);
+    if (files) {
+		logger("Found %d matching files\n", count);
+		for (int i = 0; i < count; ++i) {
+			logger("  [%d] %s\n", i, files[i]);
+		}
+		// Free the entire list with a single SDL_free() call
+		SDL_free(files);
+    }
+
+	logger("try save directory 'config' '%s'\n", PATH_SAVE);
+	count = 0;
+    files = SDL_GlobDirectory((string(PATH_SAVE) + "/config").c_str(), NULL, NULL, &count);
+    if (files) {
+		logger("Found %d matching files\n", count);
+		for (int i = 0; i < count; ++i) {
+			logger("  [%d] %s\n", i, files[i]);
+		}
+		// Free the entire list with a single SDL_free() call
+		SDL_free(files);
+    }
+
+	logger("try save directory 'foo' '%s'\n", PATH_SAVE);
+	count = 0;
+    files = SDL_GlobDirectory((string(PATH_SAVE) + "/foo").c_str(), NULL, NULL, &count);
+    if (files) {
+		logger("Found %d matching files\n", count);
+		for (int i = 0; i < count; ++i) {
+			logger("  [%d] %s\n", i, files[i]);
+		}
+		// Free the entire list with a single SDL_free() call
+		SDL_free(files);
+    } else {
+		logger("no files found\n");
+	}
+
+// test filesystem
+
+	bool doTestfiles = true;
+	if (doTestfiles) {
+		const C8* testfiles[] {
+			"hi",
+			"ho",
+			"counter.txt",
+			"subdir/subber.txt",
+			"config.txt"
+
+		};
+		logger("test makeFullPath\n");
+		for (const C8* testfile : testfiles) {
+			const string outfile = makeFullPath(testfile);
+			logger("test file = '%s', outfile = '%s'\n", testfile, outfile.c_str());
+		}
+		logger("test fileexist\n");
+		for (const C8* testfile : testfiles) {
+			bool exists = fileexist(testfile);
+			logger("test file = '%s', outfile = '%d'\n", testfile, exists);
+		}
+		// write some subdirectories
+		filesystem::create_directories(PATH_SAVE"/a/b");
+		filesystem::create_directories(PATH_SAVE"/config");
+		filesystem::create_directories(PATH_SAVE"/mainmenu");
+		filesystem::create_directories(PATH_SAVE"/q/b");
+		//if (fileexist("q/b/c.txt")) {
+			FILE* fw = fopen2("q/b/c.txt", "w");
+			if(fw) {
+				logger("writing file\n");
+				fprintf(fw, "some deep directories, two");
+				fclose(fw);
+			} else {
+				logger("ERROR writing files\n");
+			}
+		//} else {
+		//	logger("file doesn't exist\n");
+		//}
+	}
+}
+
+#ifdef KEEP
+static void strtolower(C8* s)
+{
+	while(*s) {
+		*s=tolower(*s);
+		++s;
+	}
+}
+
+static void strtolower(string& s)
+{
+	S32 i=0;
+	while(s[i]) {
+		s[i]=tolower(s[i]);
+		++i;
+	}
 }
 
 U32 setdirup()
@@ -99,21 +257,10 @@ U32 setdirup()
 	return 0;
 }
 
-U32 pushandsetdirdown(const C8* s)
-{
-	pushdir();
-	return setdirdown(s);
-}
-
 U32 pushandsetdirup()
 {
 	pushdir();
 	return setdirup();
-}
-
-const C8* getcurdir()
-{
-	return currentdir;
 }
 
 // look for space if no quotes
@@ -164,24 +311,6 @@ void getexepath()
 #endif
 }
 
-void dirinit()
-{
-	getexepath();
-	strcpy(wininfo.datadir,exepath);
-	strcat(wininfo.datadir,"\\");
-	strtolower(winmain_datadir);
-	strcat(wininfo.datadir,winmain_datadir);
-//	error("wininfo.datadir is '%s'",wininfo.datadir);
-
-//	GetCurrentDirectory(MAX_PATH,path);
-//	error("path '%s'",path);
-}
-void direxit()
-{
-	if (dirstackp)
-		error("dirstack still at %d\n",dirstackp);
-}
-
 string reldir2absdir(string rd)
 {
 	return string(wininfo.datadir)+"\\"+rd;
@@ -221,3 +350,4 @@ string absdir2reldirdisplay(string ad)
 	} else
 		return ad;
 }
+#endif

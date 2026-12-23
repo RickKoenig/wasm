@@ -12,7 +12,6 @@ void errorexit(const C8* fmt,...)
 	//MessageBox((HWND)wininfo.MainWindow,errorstr,"There has been an error...",MB_ICONERROR|MB_OK);
 	wininfo.closerequested = true;
 	exit(1);
-	
 }
 
 void error(const C8* fmt,...)

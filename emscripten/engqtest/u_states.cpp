@@ -2,8 +2,8 @@
 #include <m_eng.h>
 #include <l_misclibm.h>
 
-#ifdef KEEP
 #include "u_s_mainmenu.h"
+#ifdef KEEP
 #include "u_s_user0.h"
 #include "u_s_user1.h"
 #include "u_s_user2.h"
@@ -203,14 +203,14 @@
 #include "user_ai/u_s_selfdriving.h"
 #endif
 
-C8 winmain_datadir[]="data"; // folder off of .exe
-C8 winmain_version[]="engqtest 1.00";
+//C8 winmain_datadir[]="dummy"; // folder off of .exe
+//C8 winmain_version[]="engqtest 1.00";
 
 struct state states[STATE_NUM]={
 //	init				proc				draw3d			draw2d				exit
 // 0
-#ifdef KEEP
 	{mainmenuinit		,mainmenuproc		,0					,mainmenudraw2d		,mainmenuexit},
+#ifdef KEEP
 	{user0init			,user0proc			,0					,user0draw2d		,user0exit},
 	{user1init			,user1proc			,0					,user1draw2d		,user1exit},
 	{user2init			,user2proc			,0					,user2draw2d		,user2exit},
@@ -415,6 +415,9 @@ S32 numstates=sizeof(states)/sizeof(states[0]);
 
 void maininit()
 {
+	filesystem::create_directories(PATH_SAVE"/config");
+	filesystem::create_directories(PATH_SAVE"/mainmenu");
+
 // allocate global stuff
 // test 'globalgame' with a file if Tim hasn't loaded globalgame already
 	const C8* fn="racenetdata/onlineopt/gameinfo.txt";
@@ -430,7 +433,8 @@ void maininit()
 		}
 	}
 #endif
-	changestate(wininfo.startstate);
+	changestate(STATE_MAINMENU);
+	//changestate(STATE_SCRATCH);
 }
 
 bool mainproc()
