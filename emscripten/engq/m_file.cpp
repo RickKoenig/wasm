@@ -163,7 +163,7 @@ void logger(const C8* fmt,...)
     va_start(args, fmt);
 
     // Optional: Add custom behavior before printing
-    printf("[LOG] ");
+    //printf("[LOG] ");
 
     // Forward the format string and va_list to vprintf
     int result = vprintf(fmt, args);

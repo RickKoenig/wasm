@@ -188,5 +188,3 @@ public:
 
 shape* res_loadfile(const C8* str);
 }
-
-using namespace res2d;

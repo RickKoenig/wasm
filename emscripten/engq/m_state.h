@@ -12,6 +12,7 @@ extern struct state states[];
 
 // global functions
 #define NOSTATE 0xffffffffU
+S32 getCurState();
 void changestate(S32 newstate); // wow there's not much left!
 void pushchangestate(S32 newstate);
 void popstate();

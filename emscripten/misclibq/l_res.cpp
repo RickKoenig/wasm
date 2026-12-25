@@ -1,6 +1,5 @@
 #include <m_eng.h>
 #include <l_misclibm.h>
-using res2d::shape;
 namespace res2d {
 /////////// shape base class
 void shape::loglevel(S32 lev) const
@@ -912,8 +911,7 @@ factory2<shape>::factory2()
 */
 }
 
-using namespace res2d;
-shape* res2d::res_loadfile(const C8* str)
+shape* res_loadfile(const C8* str)
 {
 	factory2<shape> fact;
 	script sc=script(str);

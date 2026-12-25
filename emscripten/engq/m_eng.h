@@ -79,9 +79,7 @@ using namespace std;
 #endif
 #include "m_numath.h"
 #include "m_matrix.h"
-#ifdef KEEP
 #include "m_matrixn.h"
-#endif
 #include "m_quat.h"
 #ifdef KEEP
 #include "m_floatconv.h"

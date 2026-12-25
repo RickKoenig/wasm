@@ -1,17 +1,17 @@
 enum {
 	STATE_MAINMENU, // 0
-#ifdef KEEP
 	STATE_USER0, // 1
 	STATE_USER1, // 2
 	STATE_USER2, // 3
 	STATE_LIGHTSOUT, // 4
 
 	STATE_MATTEST, // 5
+#ifdef KEEP
 	STATE_VIDCAP, // 6
 #endif
 	STATE_SCRATCH, // 7
-#ifdef KEEP
 	STATE_JIGPUZZ, // 8
+#ifdef KEEP
 	STATE_3DTEST, // 9
 
 	STATE_GFXTEST, // 10

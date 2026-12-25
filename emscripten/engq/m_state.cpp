@@ -10,6 +10,10 @@ static S32 nstatestack;
 #define MAXSTATESTACK 8
 static S32 statestack[MAXSTATESTACK];
 
+S32 getCurState() {
+	return curstate;
+}
+
 void changestate(S32 ns)
 {
 	nextstate=ns;

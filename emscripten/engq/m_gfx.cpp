@@ -1,8 +1,8 @@
 #include <m_eng.h>
 #include "m_gfx_jpg.h"
 #include "m_gfx_pcx.h"
-#ifdef KEEP
 #include "m_gfx_tga.h"
+#ifdef KEEP
 #include "m_gfx_dds.h"
 #endif
 #include "m_gfx_png.h"
@@ -49,19 +49,22 @@ struct bitmap32* gfxread32(const C8* fname)
 		struct bitmap8* d8=gfxread8_lbm(fname,dacs);
 		d32=convert8to32(d8,dacs);
 		bitmap8free(d8);
-	} else if (!my_stricmp(ext,"tga"))
+#endif
+	else if (!my_stricmp(ext,"tga")) {
 		d32=gfxread32_tga(fname);
-#endif
-	else if (!my_stricmp(ext,"jpg"))
+	}
+	else if (!my_stricmp(ext,"jpg")) {
 		d32=gfxread32_jpg(fname);
+	}
 #ifdef KEEP
-	else if (!my_stricmp(ext,"dds"))
+	else if (!my_stricmp(ext,"dds")) {
 		d32=gfxread32_dds(fname);
+	}
 #endif
-	else if (!my_stricmp(ext,"png"))
+	else if (!my_stricmp(ext,"png")) {
 		// doesn't use fopen2 so get fname set right
 		d32=gfxread32_png(makeFullPath(fname).c_str());
-	else {
+	} else {
 		d32=bitmap32alloc(8,8,C32LIGHTMAGENTA);
 		logger("can't find '%s' returning default bitmap\n", fname);
 	}

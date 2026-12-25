@@ -20,10 +20,20 @@ add_executable(${PROJECT_NAME}
     # sdlTest.cpp
     rect.c
     deg2rad.cpp
-    u_states.cpp
-    u_s_mainmenu.cpp
-    u_s_scratch.cpp
+
     u_sysdebvars.cpp
+    u_states.cpp
+
+    u_s_mainmenu.cpp
+    u_s_user0.cpp
+    u_s_user1.cpp
+    u_s_user2.cpp
+    u_s_lightsout.cpp
+    u_s_mattest.cpp
+    u_s_scratch.cpp
+    u_s_jigpuzz.cpp
+
+    u_smallgroups.cpp
 )
 
 if(EMSCRIPTEN)

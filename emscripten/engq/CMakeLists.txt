@@ -44,10 +44,10 @@ add_library(${PROJECT_NAME} STATIC
     m_gfx_pcx.cpp
     m_gfx_png.cpp
     LodePNG/lodepng.cpp
-    #m_gfx_tga.cpp
+    m_gfx_tga.cpp
     #m_input.cpp
     m_matrix.cpp
-    #m_matrixn.cpp
+    m_matrixn.cpp
     m_mem.cpp
     #m_midi.cpp
     #m_movie.cpp

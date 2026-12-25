@@ -164,6 +164,19 @@ void video_reload_mat2shader(const C8* fname)
 		errorexit("bad mat2shader.txt");
 }
 #endif
+
+U32 changeglobalxyres(/*S32 oldx,S32 oldy,*/S32 direction) { // temp
+	return 1;
+}
+
+
+// temp
+S32 GX = 0;
+S32 GY = 0;
+void video_init(S32 maindriver,S32 subdriver) {
+	
+}
+
 void video_setupwindow(S32 x,S32 y)//,U32 bpp)
 {
 	/*

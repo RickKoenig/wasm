@@ -29,7 +29,9 @@ extern bitmap32 dummy32;
 
 class script* video_getnmaindrivers();
 class script* video_getnsubdrivers(S32 driver);
+U32 changeglobalxyres(/*S32 oldx,S32 oldy,*/S32 direction); // temp
 
+extern S32 GX,GY;
 void video_init(S32 driver,S32 subdriver);
 void video_setupwindow(S32 x,S32 y);//,U32 bpp);
 void video_uninit();

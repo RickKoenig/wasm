@@ -3,18 +3,18 @@
 #include <l_misclibm.h>
 
 #include "u_s_mainmenu.h"
-#ifdef KEEP
 #include "u_s_user0.h"
 #include "u_s_user1.h"
 #include "u_s_user2.h"
 #include "u_s_lightsout.h"
 
 #include "u_s_mattest.h"
+#ifdef KEEP
 #include "u_s_vidcap.h"
 #endif
 #include "u_s_scratch.h"
-#ifdef KEEP
 #include "u_s_jigpuzz.h"
+#ifdef KEEP
 #include "u_s_3dtest.h"
 
 #include "u_s_gfxtest.h"
@@ -210,18 +210,18 @@ struct state states[STATE_NUM]={
 //	init				proc				draw3d			draw2d				exit
 // 0
 	{mainmenuinit		,mainmenuproc		,0					,mainmenudraw2d		,mainmenuexit},
-#ifdef KEEP
 	{user0init			,user0proc			,0					,user0draw2d		,user0exit},
 	{user1init			,user1proc			,0					,user1draw2d		,user1exit},
 	{user2init			,user2proc			,0					,user2draw2d		,user2exit},
 	{userlightsoutinit	,userlightsoutproc	,0					,userlightsoutdraw2d,userlightsoutexit},
 // 5
 	{s_mattest_init		,s_mattest_proc		,0					,s_mattest_draw2d	,s_mattest_exit},
+#ifdef KEEP
 	{vidcap_init		,vidcap_proc		,vidcap_draw3d		,vidcap_draw2d		,vidcap_exit},
 #endif
 	{scratchinit		,scratchproc		,0					,scratchdraw2d		,scratchexit},
-#ifdef KEEP
 	{jigpuzzinit		,jigpuzzproc		,0					,jigpuzzdraw2d		,jigpuzzexit},
+#ifdef KEEP
 	{d3testinit			,d3testproc			,d3testdraw3d		,0					,d3testexit},
 // 10
 	{gfxtestinit		,gfxtestproc		,0					,gfxtestdraw2d		,gfxtestexit},
@@ -415,6 +415,7 @@ S32 numstates=sizeof(states)/sizeof(states[0]);
 
 void maininit()
 {
+	// pre-made folders ready for saving
 	filesystem::create_directories(PATH_SAVE"/config");
 	filesystem::create_directories(PATH_SAVE"/mainmenu");
 
@@ -433,12 +434,25 @@ void maininit()
 		}
 	}
 #endif
-	changestate(STATE_MAINMENU);
+	//changestate(STATE_MAINMENU);
 	//changestate(STATE_SCRATCH);
+	changestate(0);
 }
 
+static int stateCount;
 bool mainproc()
 {
+	// temp
+	++stateCount;
+	if (stateCount == 60 * 1) {
+		S32 cs = getCurState();
+		++cs;
+		if (cs == STATE_NUM) {
+			cs = 0;
+		}
+		changestate(cs);
+		stateCount = 0;
+	} // end temp
 	return stateproc();
 }
 
