@@ -43,20 +43,39 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
 
 SDL_AppResult SDL_AppEvent(void *appstate, SDL_Event *event) {
 	//logger("main event\n");
-    if (event->type == SDL_EVENT_QUIT) {
-		wininfo.closerequested=1;
-        //return SDL_APP_SUCCESS;
-    } else if (event->type == SDL_EVENT_KEY_DOWN) {
-        if (event->key.key == SDLK_ESCAPE) {
+	switch(event->type) {
+		case SDL_EVENT_QUIT:
 			wininfo.closerequested=1;
-            //return SDL_APP_SUCCESS;
-        }
-        if (event->key.key == 'q') { // quit
-			wininfo.closerequested=1;
-            //return SDL_APP_SUCCESS;
-        }
-    }
-    return SDL_APP_CONTINUE;
+			break;
+		case SDL_EVENT_KEY_DOWN:
+			if (event->key.key == SDLK_ESCAPE) {
+				wininfo.closerequested=1;
+				//return SDL_APP_SUCCESS;
+			}
+			else if (event->key.key == 'q') { // quit
+				wininfo.closerequested=1;
+				//return SDL_APP_SUCCESS;
+			}
+			break;
+		case SDL_EVENT_MOUSE_MOTION:
+			logger("mouse motion, x = '%f', y = '%f', relx = '%f', rely = '%f'\n"
+				, event->motion.x, event->motion.y, event->motion.xrel, event->motion.yrel);
+			break;
+		case SDL_EVENT_MOUSE_BUTTON_DOWN:
+			logger("mouse button down, button = '%d', down = '%d', clicks = '%d'\n"
+				, event->button.button, event->button.down, event->button.clicks);
+			break;
+		case SDL_EVENT_MOUSE_BUTTON_UP:
+			logger("mouse button up, button = '%d', down = '%d', clicks = '%d'\n"
+				, event->button.button, event->button.down, event->button.clicks);
+			break;
+		case SDL_EVENT_MOUSE_WHEEL:
+			logger("mouse wheel, x = '%f', y = '%f', dir = '%d'\n   mx = '%f', my = '%f', ix = '%d', iy = '%d'\n"
+				, event->wheel.x, event->wheel.y, event->wheel.direction, event->wheel.mouse_x, event->wheel.mouse_y
+				, event->wheel.integer_x, event->wheel.integer_y);
+			break;
+	}
+	return SDL_APP_CONTINUE;
 }
 
 void SDL_AppQuit(void *appstate, SDL_AppResult result) {

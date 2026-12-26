@@ -435,13 +435,18 @@ void maininit()
 	}
 #endif
 	//changestate(STATE_MAINMENU);
-	//changestate(STATE_SCRATCH);
-	changestate(0);
+	changestate(STATE_SCRATCH);
+	//changestate(0);
+	//changestate(STATE_USER2);
 }
 
+//#define INCSTATE
+#ifdef INCSTATE
 static int stateCount;
+#endif
 bool mainproc()
 {
+#ifdef INCSTATE
 	// temp
 	++stateCount;
 	if (stateCount == 60 * 1) {
@@ -453,6 +458,7 @@ bool mainproc()
 		changestate(cs);
 		stateCount = 0;
 	} // end temp
+#endif
 	return stateproc();
 }
 
